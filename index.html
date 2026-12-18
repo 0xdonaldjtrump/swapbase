@@ -37,8 +37,13 @@ h1{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-.4px;text-al
 .amt{flex:1;min-width:0;background:transparent;border:0;outline:0;font-size:28px;font-weight:700;padding:0}
 .amt::placeholder{color:#4a5a86}
 .tok{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 7px;font-weight:800}
-.ico{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:900;color:#fff}
-.ico.eth{background:#627eea}.ico.usdc{background:#2775ca}
+.ico{width:26px;height:26px;border-radius:50%;display:block;object-fit:cover}
+#bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+#bg img{position:absolute;border-radius:22%;opacity:.2;will-change:transform;animation:float var(--d) ease-in-out var(--dl) infinite alternate}
+@keyframes float{from{transform:translate3d(0,0,0) rotate(var(--r0))}to{transform:translate3d(var(--dx),var(--dy),0) rotate(var(--r1))}}
+@media (prefers-reduced-motion:reduce){#bg img{animation:none}}
+.top,.wrap{position:relative;z-index:1}
+.credit{font-size:11px;color:#5f6e96;margin-top:10px;text-align:center}
 .maxb{background:transparent;border:1px solid var(--line);color:#8fb2ff;border-radius:8px;font-size:12px;font-weight:800;padding:2px 8px}
 .flip{display:grid;place-items:center;margin:-10px auto;position:relative;z-index:2;width:38px;height:38px;border-radius:12px;background:var(--card);border:3px solid var(--bg2);outline:1px solid var(--line);font-size:18px;font-weight:900}
 .flip:hover{background:var(--card2)}
@@ -76,6 +81,7 @@ h1{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-.4px;text-al
 </style>
 </head>
 <body>
+<div id="bg" aria-hidden="true"></div>
 <header class="top">
   <div class="brand">
     <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0052ff"/><path d="M18 24h26l-7-7M46 40H20l7 7" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -95,7 +101,7 @@ h1{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-.4px;text-al
       <label><span>You pay</span><span>Balance: <b id="balIn">–</b> <button class="maxb" id="maxBtn">MAX</button></span></label>
       <div class="row">
         <input class="amt" id="amt" inputmode="decimal" autocomplete="off" placeholder="0.0">
-        <div class="tok"><span class="ico eth" id="icoIn">Ξ</span><span id="symIn">ETH</span></div>
+        <div class="tok"><img class="ico" id="icoIn" src="icons/eth.png" alt=""><span id="symIn">ETH</span></div>
       </div>
     </div>
     <button class="flip" id="flip" title="Switch direction">⇅</button>
@@ -103,7 +109,7 @@ h1{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-.4px;text-al
       <label><span>You receive (estimate)</span><span>Balance: <b id="balOut">–</b></span></label>
       <div class="row">
         <input class="amt" id="outAmt" readonly placeholder="0.0">
-        <div class="tok"><span class="ico usdc" id="icoOut">$</span><span id="symOut">USDC</span></div>
+        <div class="tok"><img class="ico" id="icoOut" src="icons/usdc.png" alt=""><span id="symOut">USDC</span></div>
       </div>
     </div>
 
@@ -122,6 +128,7 @@ h1{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-.4px;text-al
   <p class="note">SwapBase charges no fee. Swaps are executed directly by the selected provider's contracts on Base mainnet.
   Quotes can change before your transaction is mined; you always receive at least the "Minimum received" amount or the swap reverts.
   Use at your own risk and start with a small amount.</p>
+  <p class="credit">Token logos: Trust Wallet assets repository. All logos belong to their respective projects.</p>
 </main>
 
 <script src="ethers.umd.min.js"></script>
@@ -176,7 +183,7 @@ const PROV = {
   jumper:    { id: "jumper",    name: "Jumper (LI.FI)",       desc: "Aggregator · best route of many", kind: "lifi" },
   velora:    { id: "velora",    name: "Velora (ParaSwap)",    desc: "Aggregator · best route of many", kind: "velora" }
 };
-const ORDER = ["uniswap", "pancake", "aerodrome", "jumper", "velora"];
+const ORDER = ["aerodrome", "uniswap", "pancake", "jumper", "velora"];   // Aerodrome first: wins ties
 
 function withBuilderCode(data) {
   const d = String(data || "0x");
@@ -299,8 +306,8 @@ function parseAmt() {
 
 function renderLabels() {
   $("symIn").textContent = symIn(); $("symOut").textContent = symOut();
-  $("icoIn").className = "ico " + (S.ethIn ? "eth" : "usdc"); $("icoIn").textContent = S.ethIn ? "Ξ" : "$";
-  $("icoOut").className = "ico " + (S.ethIn ? "usdc" : "eth"); $("icoOut").textContent = S.ethIn ? "$" : "Ξ";
+  $("icoIn").src = "icons/" + (S.ethIn ? "eth" : "usdc") + ".png";
+  $("icoOut").src = "icons/" + (S.ethIn ? "usdc" : "eth") + ".png";
   const bIn = S.ethIn ? S.balEth : S.balUsdc, bOut = S.ethIn ? S.balUsdc : S.balEth;
   $("balIn").textContent = S.account ? fmt(bIn, decIn(), showOut() === 4 && S.ethIn ? 5 : 2) : "–";
   $("balOut").textContent = S.account ? fmt(bOut, decOut(), S.ethIn ? 2 : 5) : "–";
@@ -309,7 +316,8 @@ function renderLabels() {
 function renderProvs() {
   const html = ORDER.map(id => {
     const p = PROV[id], q = S.quotes[id];
-    let right = '<span style="color:var(--muted);font-weight:600;font-size:12.5px">' + (q && q.loading ? "loading…" : "–") + '</span>', tags = "", cls = "prov";
+    let right = '<span style="color:var(--muted);font-weight:600;font-size:12.5px">' + (q && q.loading ? "loading…" : "–") + '</span>', tags = "", cls = "prov", desc = p.desc;
+    if (q && q.ok && q.tier) desc += p.tierKey === "fee" ? " · pool fee " + (q.tier / 10000) + "%" : " · tick spacing " + q.tier;
     if (id === S.sel) cls += " sel";
     if (q && q.ok) {
       const best = pickBest(S.quotes) === id;
@@ -317,7 +325,7 @@ function renderProvs() {
       if (q.suspicious) tags += '<span class="tag warn">CHECK</span>';
       right = fmt(q.out, decOut(), showOut()) + " " + symOut() + "<small>min " + fmt(q.minOut, decOut(), showOut()) + "</small>";
     } else if (q && q.err) { cls += " err"; right = q.err; }
-    return '<button class="' + cls + '" data-id="' + id + '"><span class="dot"></span><span><span class="nm">' + p.name + tags + '</span><br><span class="ds">' + p.desc + '</span></span><span class="out">' + right + '</span></button>';
+    return '<button class="' + cls + '" data-id="' + id + '"><span class="dot"></span><span><span class="nm">' + p.name + tags + '</span><br><span class="ds">' + desc + '</span></span><span class="out">' + right + '</span></button>';
   }).join("");
   $("provs").innerHTML = html;
   $("provs").querySelectorAll(".prov").forEach(b => b.onclick = () => { if (S.quotes[b.dataset.id] && S.quotes[b.dataset.id].ok) { S.sel = b.dataset.id; S.manual = true; renderAll(); refreshAllowance().then(renderAct); } });
@@ -356,6 +364,26 @@ function renderAct() {
   set("Swap on " + PROV[S.sel].name, true);
 }
 function renderAll() { renderLabels(); renderProvs(); renderDet(); renderAct(); $("connectTop").textContent = S.account ? short(S.account) : "Connect wallet"; $("netChip").textContent = S.account && !S.chainOk ? "Wrong network" : "Base"; }
+
+/* ---- floating token icons in the background (real logos, 1:1) ---- */
+(function bgIcons() {
+  const MEMES = ["brett", "degen", "toshi", "mfer", "keycat", "higher", "mog", "spx", "pepe", "doginme", "miggles", "benji"];
+  const OTHERS = ["aero", "virtual", "cbeth", "morpho", "cake", "well", "dai", "clanker", "weth", "usdt"];
+  const list = []; for (let i = 0; i < 2; i++) list.push(...MEMES); list.push(...OTHERS);   // memecoins appear most often
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  list.sort(() => rnd() - 0.5);
+  const cols = 8, rows = Math.ceil(list.length / cols), bg = $("bg");
+  list.forEach((n, i) => {
+    const im = new Image(); const size = 30 + Math.round(rnd() * 34);
+    im.src = "icons/" + n + ".png"; im.alt = ""; im.decoding = "async"; im.width = im.height = size;
+    im.style.left = ((i % cols + 0.15 + rnd() * 0.7) / cols * 100) + "%"; im.style.top = ((Math.floor(i / cols) + 0.15 + rnd() * 0.7) / rows * 100) + "%";
+    im.style.setProperty("--d", (7 + rnd() * 9).toFixed(1) + "s"); im.style.setProperty("--dl", (-rnd() * 12).toFixed(1) + "s");
+    im.style.setProperty("--dx", Math.round(rnd() * 50 - 25) + "px"); im.style.setProperty("--dy", Math.round(rnd() * 60 - 30) + "px");
+    im.style.setProperty("--r0", Math.round(rnd() * 20 - 10) + "deg"); im.style.setProperty("--r1", Math.round(rnd() * 40 - 20) + "deg");
+    im.style.opacity = (0.14 + rnd() * 0.14).toFixed(2);
+    bg.appendChild(im);
+  });
+})();
 
 /* ---- quoting ---- */
 let timer = null;
