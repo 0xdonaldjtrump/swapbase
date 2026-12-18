@@ -125,7 +125,7 @@ h1{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-.4px;text-al
     <div id="status"></div>
   </section>
 
-  <p class="note">SwapBase charges no fee. Swaps are executed directly by the selected provider's contracts on Base mainnet.
+  <p class="note">SwapBase takes a 0.1% fee from the amount you receive; it is already included in the estimate and shown before you confirm (Jumper routes carry no SwapBase fee). Provider and network fees are separate. Swaps are executed by the selected provider's contracts on Base mainnet.
   Quotes can change before your transaction is mined; you always receive at least the "Minimum received" amount or the swap reverts.
   Use at your own risk and start with a small amount.</p>
   <p class="credit">Token logos: Trust Wallet assets repository. All logos belong to their respective projects.</p>
@@ -148,6 +148,11 @@ const NATIVE_VELORA = "0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE";
 const LIFI_DIAMOND = A("0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae");
 const VELORA_AUGUSTUS = A("0x6a000f20005980200259b80c5102003040001068");
 const ZERO = E.ZeroAddress;
+// SwapBase service fee: 0.1% of the amount you receive, paid to the SwapBase wallet
+const FEE_BIPS = 10;
+const FEE_WALLET = A("0x89c078659aabb231da92afc4c8506ea1c52206d1");
+const LIFI_FEE = 0;   // Jumper (LI.FI) fee needs an integrator registered at portal.li.fi; set e.g. 0.001 after registering
+const netOf = gross => gross - gross * BigInt(FEE_BIPS) / 10000n;
 
 const QUOTER_ABI = {
   v3: ["function quoteExactInputSingle((address tokenIn,address tokenOut,uint256 amountIn,uint24 fee,uint160 sqrtPriceLimitX96) params) returns (uint256 amountOut,uint160 sqrtPriceX96After,uint32 initializedTicksCrossed,uint256 gasEstimate)"],
@@ -157,17 +162,20 @@ const ROUTER_ABI = {
   // Uniswap SwapRouter02 (no deadline in the struct; deadline goes to multicall)
   uni: [
     "function exactInputSingle((address tokenIn,address tokenOut,uint24 fee,address recipient,uint256 amountIn,uint256 amountOutMinimum,uint160 sqrtPriceLimitX96) params) payable returns (uint256 amountOut)",
-    "function unwrapWETH9(uint256 amountMinimum) payable",
+    "function sweepTokenWithFee(address token,uint256 amountMinimum,address recipient,uint256 feeBips,address feeRecipient) payable",
+    "function unwrapWETH9WithFee(uint256 amountMinimum,address recipient,uint256 feeBips,address feeRecipient) payable",
     "function multicall(uint256 deadline,bytes[] data) payable returns (bytes[] results)"],
   // PancakeSwap V3 SwapRouter (Uniswap V3 SwapRouter v1 style)
   pancake: [
     "function exactInputSingle((address tokenIn,address tokenOut,uint24 fee,address recipient,uint256 deadline,uint256 amountIn,uint256 amountOutMinimum,uint160 sqrtPriceLimitX96) params) payable returns (uint256 amountOut)",
-    "function unwrapWETH9(uint256 amountMinimum,address recipient) payable",
+    "function sweepTokenWithFee(address token,uint256 amountMinimum,address recipient,uint256 feeBips,address feeRecipient) payable",
+    "function unwrapWETH9WithFee(uint256 amountMinimum,address recipient,uint256 feeBips,address feeRecipient) payable",
     "function multicall(bytes[] data) payable returns (bytes[] results)"],
   // Aerodrome Slipstream SwapRouter (tickSpacing instead of fee)
   aero: [
     "function exactInputSingle((address tokenIn,address tokenOut,int24 tickSpacing,address recipient,uint256 deadline,uint256 amountIn,uint256 amountOutMinimum,uint160 sqrtPriceLimitX96) params) payable returns (uint256 amountOut)",
-    "function unwrapWETH9(uint256 amountMinimum,address recipient) payable",
+    "function sweepTokenWithFee(address token,uint256 amountMinimum,address recipient,uint256 feeBips,address feeRecipient) payable",
+    "function unwrapWETH9WithFee(uint256 amountMinimum,address recipient,uint256 feeBips,address feeRecipient) payable",
     "function multicall(bytes[] data) payable returns (bytes[] results)"]
 };
 const IFACE = {}; for (const k in ROUTER_ABI) IFACE[k] = new E.Interface(ROUTER_ABI[k]);
@@ -214,52 +222,57 @@ async function quoteDex(id, ethIn, amountIn, rpc) {
   return best;
 }
 
-// build the swap transaction for a direct DEX provider
+// build the swap transaction for a direct DEX provider (minOut is the amount BEFORE the SwapBase fee)
 function buildDex(id, ethIn, amountIn, minOut, tier, user, deadline) {
   const p = PROV[id], I = IFACE[p.kind];
   const tokenIn = ethIn ? WETH : USDC, tokenOut = ethIn ? USDC : WETH;
   const base = { tokenIn, tokenOut, [p.tierKey]: tier, amountIn, amountOutMinimum: minOut, sqrtPriceLimitX96: 0n };
-  const mk = recipient => (p.kind === "uni")
-    ? { ...base, recipient }                          // SwapRouter02: no deadline
-    : { ...base, recipient, deadline };
-  if (ethIn) {                                         // ETH -> USDC : router wraps msg.value itself
-    return { to: p.router, data: I.encodeFunctionData("exactInputSingle", [mk(user)]), value: amountIn };
-  }
-  // USDC -> ETH : swap to the router as WETH, then unwrap to the user
-  const swap = I.encodeFunctionData("exactInputSingle", [mk(p.router)]);
-  const unwrap = p.kind === "uni" ? I.encodeFunctionData("unwrapWETH9", [minOut]) : I.encodeFunctionData("unwrapWETH9", [minOut, user]);
-  const data = p.kind === "uni" ? I.encodeFunctionData("multicall", [deadline, [swap, unwrap]]) : I.encodeFunctionData("multicall", [[swap, unwrap]]);
-  return { to: p.router, data, value: 0n };
+  const swapParams = p.kind === "uni" ? { ...base, recipient: p.router } : { ...base, recipient: p.router, deadline };
+  const swap = I.encodeFunctionData("exactInputSingle", [swapParams]);      // output stays in the router ...
+  const pay = ethIn                                                          // ... which then pays the user and the fee wallet
+    ? I.encodeFunctionData("sweepTokenWithFee", [USDC, minOut, user, FEE_BIPS, FEE_WALLET])
+    : I.encodeFunctionData("unwrapWETH9WithFee", [minOut, user, FEE_BIPS, FEE_WALLET]);
+  const data = p.kind === "uni" ? I.encodeFunctionData("multicall", [deadline, [swap, pay]]) : I.encodeFunctionData("multicall", [[swap, pay]]);
+  return { to: p.router, data, value: ethIn ? amountIn : 0n };            // ETH in: router wraps msg.value itself
 }
 
 // Jumper = LI.FI public API
 async function quoteLifi(ethIn, amountIn, user, bps, fetchFn) {
   const from = ethIn ? ZERO : USDC, to = ethIn ? USDC : ZERO;
   const url = "https://li.quest/v1/quote?fromChain=8453&toChain=8453&fromToken=" + from + "&toToken=" + to +
-    "&fromAmount=" + amountIn + "&fromAddress=" + user + "&toAddress=" + user + "&slippage=" + (bps / 10000) + "&integrator=swapbase";
+    "&fromAmount=" + amountIn + "&fromAddress=" + user + "&toAddress=" + user + "&slippage=" + (bps / 10000) + "&integrator=swapbase" + (LIFI_FEE > 0 ? "&fee=" + LIFI_FEE : "");
   const r = await fetchFn(url); const j = await r.json();
   if (!r.ok || !j.estimate || !j.transactionRequest) throw new Error((j && j.message) || "No route");
   const tr = j.transactionRequest;
   if (A(tr.to) !== LIFI_DIAMOND) throw new Error("Unexpected router address (skipped for your safety)");
   return {
     out: BigInt(j.estimate.toAmount), minOut: BigInt(j.estimate.toAmountMin),
-    spender: A(j.estimate.approvalAddress || tr.to), via: j.toolDetails && j.toolDetails.name || j.tool || "",
+    spender: A(j.estimate.approvalAddress || tr.to), via: j.toolDetails && j.toolDetails.name || j.tool || "", feeText: LIFI_FEE > 0 ? (LIFI_FEE * 100) + "% included" : "",
     tx: { to: A(tr.to), data: tr.data, value: BigInt(tr.value || "0") }
   };
 }
 
-// Velora (ParaSwap) public Market API, GET /swap
+// Velora (ParaSwap) public Market API, GET /swap. Partner fee (0.1%) is taken from the output and paid to the SwapBase wallet.
 async function quoteVelora(ethIn, amountIn, user, bps, fetchFn) {
   const src = ethIn ? NATIVE_VELORA : USDC, dst = ethIn ? USDC : NATIVE_VELORA;
-  const url = "https://api.velora.xyz/swap?srcToken=" + src + "&destToken=" + dst + "&amount=" + amountIn +
+  const baseUrl = "https://api.velora.xyz/swap?srcToken=" + src + "&destToken=" + dst + "&amount=" + amountIn +
     "&srcDecimals=" + (ethIn ? 18 : 6) + "&destDecimals=" + (ethIn ? 6 : 18) + "&side=SELL&network=8453&slippage=" + bps +
     "&userAddress=" + user + "&version=6.2&partner=swapbase";
-  const r = await fetchFn(url); const j = await r.json();
-  if (!r.ok || !j.priceRoute || !j.txParams) throw new Error((j && (j.details || j.errorType || j.error)) || "No route");
+  const feeQ = "&partnerAddress=" + FEE_WALLET + "&partnerFeeBps=" + FEE_BIPS;
+  const attempts = [feeQ + "&isDirectFeeTransfer=true", feeQ, ""];          // last attempt: no fee, labelled as such
+  let j, r, withFee = true, lastErr;
+  for (let k = 0; k < attempts.length; k++) {
+    try {
+      r = await fetchFn(baseUrl + attempts[k]); j = await r.json();
+      if (r.ok && j.priceRoute && j.txParams) { withFee = k < 2; lastErr = null; break; }
+      lastErr = new Error((j && (j.details || j.errorType || j.error)) || "No route");
+    } catch (e) { lastErr = e; }
+  }
+  if (lastErr) throw lastErr;
   const tp = j.txParams, out = BigInt(j.priceRoute.destAmount);
   if (A(tp.to) !== VELORA_AUGUSTUS) throw new Error("Unexpected router address (skipped for your safety)");
   return {
-    out, minOut: minOutOf(out, bps), spender: A(tp.to), via: "",
+    out, minOut: minOutOf(out, bps), spender: A(tp.to), via: "", feeText: withFee ? "0.1% included" : "",
     tx: { to: A(tp.to), data: tp.data, value: BigInt(tp.value || "0") }
   };
 }
@@ -340,6 +353,7 @@ function renderDet() {
   $("det").innerHTML =
     "<div><span>Rate</span><span>1 ETH ≈ " + rate.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " USDC</span></div>" +
     "<div><span>Minimum received</span><span>" + fmt(q.minOut, decOut(), showOut()) + " " + symOut() + "</span></div>" +
+    "<div><span>SwapBase fee (0.1%)</span><span>" + (q.feeOut !== undefined ? fmt(q.feeOut, decOut(), showOut()) + " " + symOut() + " (already deducted)" : q.feeText ? "included in the price" : "none on this route") + "</span></div>" +
     "<div><span>Provider</span><span>" + PROV[S.sel].name + (q.via ? " · " + q.via : "") + "</span></div>";
 }
 
@@ -399,8 +413,9 @@ async function getQuotes(keep) {
   const dl = Math.floor(Date.now() / 1000) + 1200;
   ["uniswap", "pancake", "aerodrome"].forEach(id => {
     withRpc(rpc => quoteDex(id, ethIn, amountIn, rpc)).then(b => {
-      const minOut = minOutOf(b.out, bps);
-      done(id, { ok: true, out: b.out, minOut, tier: b.tier, via: "", build: u => buildDex(id, ethIn, amountIn, minOut, b.tier, u, BigInt(dl)) });
+      const grossMin = minOutOf(b.out, bps);
+      done(id, { ok: true, out: netOf(b.out), minOut: netOf(grossMin), feeOut: b.out * BigInt(FEE_BIPS) / 10000n, tier: b.tier, via: "",
+                 build: u => buildDex(id, ethIn, amountIn, grossMin, b.tier, u, BigInt(dl)) });
     }).catch(e => done(id, { err: errText(e) }));
   });
   if (!user) {
