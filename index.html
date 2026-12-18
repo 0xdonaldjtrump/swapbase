@@ -125,7 +125,7 @@ h1{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-.4px;text-al
     <div id="status"></div>
   </section>
 
-  <p class="note">SwapBase takes a 0.1% fee from the amount you receive; it is already included in the estimate and shown before you confirm (Jumper routes carry no SwapBase fee). Provider and network fees are separate. Swaps are executed by the selected provider's contracts on Base mainnet.
+  <p class="note">SwapBase takes a 0.1% fee from the amount you receive; it is already included in the estimate and shown before you confirm. Provider and network fees are separate. Swaps are executed by the selected provider's contracts on Base mainnet.
   Quotes can change before your transaction is mined; you always receive at least the "Minimum received" amount or the swap reverts.
   Use at your own risk and start with a small amount.</p>
   <p class="credit">Token logos: Trust Wallet assets repository. All logos belong to their respective projects.</p>
@@ -151,7 +151,10 @@ const ZERO = E.ZeroAddress;
 // SwapBase service fee: 0.1% of the amount you receive, paid to the SwapBase wallet
 const FEE_BIPS = 10;
 const FEE_WALLET = A("0x89c078659aabb231da92afc4c8506ea1c52206d1");
-const LIFI_FEE = 0;   // Jumper (LI.FI) fee needs an integrator registered at portal.li.fi; set e.g. 0.001 after registering
+// Jumper (LI.FI): integrator fee = same 0.1%, taken from the amount you pay and forwarded to the fee wallet set in portal.li.fi.
+// The integrator id must match the one registered at portal.li.fi; the API key is public in this static page (rotate it in the portal if abused).
+const LIFI_FEE = FEE_BIPS / 10000, LIFI_INTEGRATOR = "swapbase";
+const LIFI_API_KEY = "4f9edbf1-9fda-4394-b08f-83f4ce898f1c.49cca358-d61b-44f2-81e1-f2bd10ef4a88";
 const netOf = gross => gross - gross * BigInt(FEE_BIPS) / 10000n;
 
 const QUOTER_ABI = {
@@ -236,18 +239,27 @@ function buildDex(id, ethIn, amountIn, minOut, tier, user, deadline) {
   return { to: p.router, data, value: ethIn ? amountIn : 0n };            // ETH in: router wraps msg.value itself
 }
 
-// Jumper = LI.FI public API
+// Jumper = LI.FI API. First try with the SwapBase integrator fee; if LI.FI rejects it, quote without fee (labelled).
 async function quoteLifi(ethIn, amountIn, user, bps, fetchFn) {
   const from = ethIn ? ZERO : USDC, to = ethIn ? USDC : ZERO;
-  const url = "https://li.quest/v1/quote?fromChain=8453&toChain=8453&fromToken=" + from + "&toToken=" + to +
-    "&fromAmount=" + amountIn + "&fromAddress=" + user + "&toAddress=" + user + "&slippage=" + (bps / 10000) + "&integrator=swapbase" + (LIFI_FEE > 0 ? "&fee=" + LIFI_FEE : "");
-  const r = await fetchFn(url); const j = await r.json();
-  if (!r.ok || !j.estimate || !j.transactionRequest) throw new Error((j && j.message) || "No route");
+  const base = "https://li.quest/v1/quote?fromChain=8453&toChain=8453&fromToken=" + from + "&toToken=" + to +
+    "&fromAmount=" + amountIn + "&fromAddress=" + user + "&toAddress=" + user + "&slippage=" + (bps / 10000) + "&integrator=" + LIFI_INTEGRATOR;
+  const opts = LIFI_API_KEY ? { headers: { "x-lifi-api-key": LIFI_API_KEY } } : undefined;
+  const attempts = LIFI_FEE > 0 ? ["&fee=" + LIFI_FEE, ""] : [""];
+  let j, withFee = false, lastErr;
+  for (const extra of attempts) {
+    try {
+      const r = await fetchFn(base + extra, opts); j = await r.json();
+      if (r.ok && j.estimate && j.transactionRequest) { withFee = extra !== ""; lastErr = null; break; }
+      lastErr = new Error((j && j.message) || "No route");
+    } catch (e) { lastErr = e; }
+  }
+  if (lastErr) throw lastErr;
   const tr = j.transactionRequest;
   if (A(tr.to) !== LIFI_DIAMOND) throw new Error("Unexpected router address (skipped for your safety)");
   return {
     out: BigInt(j.estimate.toAmount), minOut: BigInt(j.estimate.toAmountMin),
-    spender: A(j.estimate.approvalAddress || tr.to), via: j.toolDetails && j.toolDetails.name || j.tool || "", feeText: LIFI_FEE > 0 ? (LIFI_FEE * 100) + "% included" : "",
+    spender: A(j.estimate.approvalAddress || tr.to), via: j.toolDetails && j.toolDetails.name || j.tool || "", feeText: withFee ? (LIFI_FEE * 100) + "% included" : "",
     tx: { to: A(tr.to), data: tr.data, value: BigInt(tr.value || "0") }
   };
 }

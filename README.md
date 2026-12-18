@@ -9,7 +9,7 @@ Swap **ETH ⇄ USDC on Base** and choose the provider yourself:
 - Velora / ParaSwap (Market API) – aggregator
 
 The page compares all providers, marks the best quote and lets you pick any of them.
-SwapBase takes a **0.1% fee** from the amount you receive (shown in the UI before you confirm). On Uniswap, PancakeSwap and Aerodrome the router itself pays the fee to the SwapBase wallet; on Velora it is a partner fee; Jumper routes carry no SwapBase fee yet.
+SwapBase takes a **0.1% fee** from the amount you receive (shown in the UI before you confirm). On Uniswap, PancakeSwap and Aerodrome the router itself pays the fee to the SwapBase wallet; on Velora it is a partner fee; on Jumper it is an integrator fee.
 Every swap carries Base Builder Code `bc_vn7p3dgi` (ERC-8021).
 
 Single static page (`index.html` + local `ethers.umd.min.js`), works on GitHub Pages.
