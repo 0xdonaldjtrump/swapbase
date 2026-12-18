@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SwapBase — ETH ⇄ USDC on Base, your choice of DEX</title>
+<meta name="description" content="SwapBase: swap ETH and USDC on Base. Compare Uniswap, PancakeSwap, Aerodrome, Jumper and Velora and pick the one you want.">
+<meta name="theme-color" content="#0a1020">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230052ff'/%3E%3Cpath d='M18 24h26l-7-7M46 40H20l7 7' stroke='%23fff' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#070c18; --bg2:#0d1528; --card:#111b33; --card2:#16223f; --line:#24335a; --ink:#eaf0ff; --muted:#8e9bbd;
+  --blue:#2f6bff; --blue2:#0052ff; --good:#22d37f; --warn:#ffb020; --bad:#ff5a67; --r:18px; --shadow:0 18px 50px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:
+  radial-gradient(900px 500px at 15% -10%,rgba(47,107,255,.28),transparent 60%),
+  radial-gradient(700px 420px at 100% 100%,rgba(34,211,127,.10),transparent 60%),var(--bg);min-height:100vh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:#8fb2ff}
+.hidden{display:none!important}
+.top{display:flex;align-items:center;gap:10px;padding:14px 20px;max-width:900px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}
+.brand svg{width:34px;height:34px}
+.sp{flex:1}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700}
+.chip:hover{border-color:#3a4f86}
+.wrap{max-width:480px;margin:0 auto;padding:6px 16px 40px}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+h1{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-.4px;text-align:center}
+.sub{text-align:center;color:var(--muted);margin:0 0 18px;font-size:14.5px}
+.box{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.box label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.row{display:flex;align-items:center;gap:10px}
+.amt{flex:1;min-width:0;background:transparent;border:0;outline:0;font-size:28px;font-weight:700;padding:0}
+.amt::placeholder{color:#4a5a86}
+.tok{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 7px;font-weight:800}
+.ico{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:900;color:#fff}
+.ico.eth{background:#627eea}.ico.usdc{background:#2775ca}
+.maxb{background:transparent;border:1px solid var(--line);color:#8fb2ff;border-radius:8px;font-size:12px;font-weight:800;padding:2px 8px}
+.flip{display:grid;place-items:center;margin:-10px auto;position:relative;z-index:2;width:38px;height:38px;border-radius:12px;background:var(--card);border:3px solid var(--bg2);outline:1px solid var(--line);font-size:18px;font-weight:900}
+.flip:hover{background:var(--card2)}
+.sec{margin-top:14px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.provs{display:grid;gap:8px;margin-top:8px}
+.prov{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;width:100%}
+.prov:hover{border-color:#3a4f86}
+.prov.sel{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+.prov .dot{width:16px;height:16px;border-radius:50%;border:2px solid #4a5a86;flex:none}
+.prov.sel .dot{border-color:var(--blue);background:radial-gradient(circle,var(--blue) 45%,transparent 50%)}
+.prov .nm{font-weight:800;font-size:14.5px}
+.prov .ds{font-size:11.5px;color:var(--muted)}
+.prov .out{margin-left:auto;text-align:right;font-weight:800;font-size:14.5px;white-space:nowrap}
+.prov .out small{display:block;font-weight:600;font-size:11.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.tag.best{background:rgba(34,211,127,.16);color:var(--good)}
+.tag.warn{background:rgba(255,176,32,.16);color:var(--warn)}
+.prov.err{opacity:.6}
+.prov.err .out{color:var(--muted);font-weight:600;font-size:12.5px;max-width:150px;white-space:normal}
+.slip{display:flex;gap:6px}
+.slip button{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:4px 9px;font-size:12.5px;font-weight:800;color:var(--muted)}
+.slip button.on{border-color:var(--blue);color:#fff}
+.det{margin-top:12px;font-size:13px;color:#b8c3e0;display:grid;gap:6px}
+.det div{display:flex;justify-content:space-between;gap:10px}
+.det span:first-child{color:var(--muted)}
+.btn{background:linear-gradient(180deg,#3d78ff,var(--blue2));color:#fff;border:0;border-radius:14px;padding:15px 22px;font-weight:800;font-size:17px;box-shadow:0 8px 24px rgba(0,82,255,.35);width:100%;margin-top:14px}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:default;filter:none}
+.spin{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;display:inline-block;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:7px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.msg{margin-top:12px;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;border:1px solid var(--line);background:var(--card2)}
+.msg.ok{border-color:rgba(34,211,127,.5)}
+.msg.bad{border-color:rgba(255,90,103,.55);color:#ffb3ba}
+.note{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.55;text-align:center}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0052ff"/><path d="M18 24h26l-7-7M46 40H20l7 7" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    SwapBase
+  </div>
+  <div class="sp"></div>
+  <span class="chip" id="netChip">Base</span>
+  <button class="chip" id="connectTop">Connect wallet</button>
+</header>
+
+<main class="wrap">
+  <h1>Swap ETH ⇄ USDC</h1>
+  <p class="sub">On Base. Compare five providers and pick the one you want.</p>
+
+  <section class="card">
+    <div class="box">
+      <label><span>You pay</span><span>Balance: <b id="balIn">–</b> <button class="maxb" id="maxBtn">MAX</button></span></label>
+      <div class="row">
+        <input class="amt" id="amt" inputmode="decimal" autocomplete="off" placeholder="0.0">
+        <div class="tok"><span class="ico eth" id="icoIn">Ξ</span><span id="symIn">ETH</span></div>
+      </div>
+    </div>
+    <button class="flip" id="flip" title="Switch direction">⇅</button>
+    <div class="box">
+      <label><span>You receive (estimate)</span><span>Balance: <b id="balOut">–</b></span></label>
+      <div class="row">
+        <input class="amt" id="outAmt" readonly placeholder="0.0">
+        <div class="tok"><span class="ico usdc" id="icoOut">$</span><span id="symOut">USDC</span></div>
+      </div>
+    </div>
+
+    <div class="sec"><span>Choose where to swap</span><button class="maxb" id="refresh">↻ Refresh</button></div>
+    <div class="provs" id="provs"></div>
+
+    <div class="sec"><span>Max slippage</span>
+      <div class="slip" id="slip"><button data-b="10">0.1%</button><button data-b="50" class="on">0.5%</button><button data-b="100">1%</button><button data-b="200">2%</button></div>
+    </div>
+
+    <div class="det" id="det"></div>
+    <button class="btn" id="act" disabled>Connect wallet</button>
+    <div id="status"></div>
+  </section>
+
+  <p class="note">SwapBase charges no fee. Swaps are executed directly by the selected provider's contracts on Base mainnet.
+  Quotes can change before your transaction is mined; you always receive at least the "Minimum received" amount or the swap reverts.
+  Use at your own risk and start with a small amount.</p>
+</main>
+
+<script src="ethers.umd.min.js"></script>
+<script>
+"use strict";
+const E = window.ethers;
+
+/*CORE-START*/
+const CHAIN_ID = 8453, EXPLORER = "https://basescan.org";
+const RPCS = ["https://mainnet.base.org", "https://base-rpc.publicnode.com", "https://base.llamarpc.com"];
+// Base Builder Code bc_vn7p3dgi (ERC-8021 data suffix): attributes swaps to this app on base.dev
+const BUILDER_SUFFIX = "62635f766e3770336467690b0080218021802180218021802180218021";
+const A = s => E.getAddress(s.toLowerCase());
+const WETH = A("0x4200000000000000000000000000000000000006");
+const USDC = A("0x833589fcd6edb6e08f4c7c32d4f71b54bda02913");
+const NATIVE_VELORA = "0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE";
+const LIFI_DIAMOND = A("0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae");
+const VELORA_AUGUSTUS = A("0x6a000f20005980200259b80c5102003040001068");
+const ZERO = E.ZeroAddress;
+
+const QUOTER_ABI = {
+  v3: ["function quoteExactInputSingle((address tokenIn,address tokenOut,uint256 amountIn,uint24 fee,uint160 sqrtPriceLimitX96) params) returns (uint256 amountOut,uint160 sqrtPriceX96After,uint32 initializedTicksCrossed,uint256 gasEstimate)"],
+  cl: ["function quoteExactInputSingle((address tokenIn,address tokenOut,uint256 amountIn,int24 tickSpacing,uint160 sqrtPriceLimitX96) params) returns (uint256 amountOut,uint160 sqrtPriceX96After,uint32 initializedTicksCrossed,uint256 gasEstimate)"]
+};
+const ROUTER_ABI = {
+  // Uniswap SwapRouter02 (no deadline in the struct; deadline goes to multicall)
+  uni: [
+    "function exactInputSingle((address tokenIn,address tokenOut,uint24 fee,address recipient,uint256 amountIn,uint256 amountOutMinimum,uint160 sqrtPriceLimitX96) params) payable returns (uint256 amountOut)",
+    "function unwrapWETH9(uint256 amountMinimum) payable",
+    "function multicall(uint256 deadline,bytes[] data) payable returns (bytes[] results)"],
+  // PancakeSwap V3 SwapRouter (Uniswap V3 SwapRouter v1 style)
+  pancake: [
+    "function exactInputSingle((address tokenIn,address tokenOut,uint24 fee,address recipient,uint256 deadline,uint256 amountIn,uint256 amountOutMinimum,uint160 sqrtPriceLimitX96) params) payable returns (uint256 amountOut)",
+    "function unwrapWETH9(uint256 amountMinimum,address recipient) payable",
+    "function multicall(bytes[] data) payable returns (bytes[] results)"],
+  // Aerodrome Slipstream SwapRouter (tickSpacing instead of fee)
+  aero: [
+    "function exactInputSingle((address tokenIn,address tokenOut,int24 tickSpacing,address recipient,uint256 deadline,uint256 amountIn,uint256 amountOutMinimum,uint160 sqrtPriceLimitX96) params) payable returns (uint256 amountOut)",
+    "function unwrapWETH9(uint256 amountMinimum,address recipient) payable",
+    "function multicall(bytes[] data) payable returns (bytes[] results)"]
+};
+const IFACE = {}; for (const k in ROUTER_ABI) IFACE[k] = new E.Interface(ROUTER_ABI[k]);
+const ERC20 = new E.Interface(["function approve(address spender,uint256 amount) returns (bool)", "function allowance(address owner,address spender) view returns (uint256)", "function balanceOf(address) view returns (uint256)"]);
+
+const PROV = {
+  uniswap:   { id: "uniswap",   name: "Uniswap v3",           desc: "Direct on-chain · SwapRouter02",  kind: "uni",     quoterKind: "v3", tierKey: "fee",         tiers: [100, 500, 3000, 10000],
+               router: A("0x2626664c2603336e57b271c5c0b26f421741e481"), quoter: A("0x3d4e44eb1374240ce5f1b871ab261cd16335b76a") },
+  pancake:   { id: "pancake",   name: "PancakeSwap v3",       desc: "Direct on-chain · V3 pools",      kind: "pancake", quoterKind: "v3", tierKey: "fee",         tiers: [100, 500, 2500, 10000],
+               router: A("0x1b81d678ffb9c0263b24a97847620c99d213eb14"), quoter: A("0xb048bbc1ee6b733fffcfb9e9cef7375518e25997") },
+  aerodrome: { id: "aerodrome", name: "Aerodrome",            desc: "Direct on-chain · Slipstream",    kind: "aero",    quoterKind: "cl", tierKey: "tickSpacing", tiers: [1, 50, 100, 200, 2000],
+               router: A("0xbe6d8f0d05cc4be24d5167a3ef062215be6d18a5"), quoter: A("0x254cf9e1e6e233aa1ac962cb9b05b2cfeaae15b0") },
+  jumper:    { id: "jumper",    name: "Jumper (LI.FI)",       desc: "Aggregator · best route of many", kind: "lifi" },
+  velora:    { id: "velora",    name: "Velora (ParaSwap)",    desc: "Aggregator · best route of many", kind: "velora" }
+};
+const ORDER = ["uniswap", "pancake", "aerodrome", "jumper", "velora"];
+
+function withBuilderCode(data) {
+  const d = String(data || "0x");
+  if (d.length <= 2 || !/^0x[0-9a-fA-F]*$/.test(d)) return d;
+  if (d.toLowerCase().endsWith("80218021802180218021802180218021")) return d;
+  return d + BUILDER_SUFFIX;
+}
+
+// minimum output in raw units for a given slippage in basis points
+const minOutOf = (out, bps) => out * BigInt(10000 - bps) / 10000n;
+
+// on-chain DEX quote: tries every fee tier / tick spacing and returns the best one
+async function quoteDex(id, ethIn, amountIn, rpc) {
+  const p = PROV[id];
+  const tokenIn = ethIn ? WETH : USDC, tokenOut = ethIn ? USDC : WETH;
+  const q = new E.Contract(p.quoter, QUOTER_ABI[p.quoterKind], rpc);
+  const res = await Promise.allSettled(p.tiers.map(t =>
+    q.quoteExactInputSingle.staticCall({ tokenIn, tokenOut, amountIn, [p.tierKey]: t, sqrtPriceLimitX96: 0n })));
+  let best = null;
+  res.forEach((r, i) => {
+    if (r.status === "fulfilled") { const out = r.value[0]; if (out > 0n && (!best || out > best.out)) best = { out, tier: p.tiers[i] }; }
+  });
+  if (!best) {
+    const net = res.find(r => r.status === "rejected" && r.reason && r.reason.code !== "CALL_EXCEPTION");
+    if (net) throw net.reason;           // network problem -> caller may retry on another RPC
+    throw new Error("No liquidity pool for this pair");
+  }
+  return best;
+}
+
+// build the swap transaction for a direct DEX provider
+function buildDex(id, ethIn, amountIn, minOut, tier, user, deadline) {
+  const p = PROV[id], I = IFACE[p.kind];
+  const tokenIn = ethIn ? WETH : USDC, tokenOut = ethIn ? USDC : WETH;
+  const base = { tokenIn, tokenOut, [p.tierKey]: tier, amountIn, amountOutMinimum: minOut, sqrtPriceLimitX96: 0n };
+  const mk = recipient => (p.kind === "uni")
+    ? { ...base, recipient }                          // SwapRouter02: no deadline
+    : { ...base, recipient, deadline };
+  if (ethIn) {                                         // ETH -> USDC : router wraps msg.value itself
+    return { to: p.router, data: I.encodeFunctionData("exactInputSingle", [mk(user)]), value: amountIn };
+  }
+  // USDC -> ETH : swap to the router as WETH, then unwrap to the user
+  const swap = I.encodeFunctionData("exactInputSingle", [mk(p.router)]);
+  const unwrap = p.kind === "uni" ? I.encodeFunctionData("unwrapWETH9", [minOut]) : I.encodeFunctionData("unwrapWETH9", [minOut, user]);
+  const data = p.kind === "uni" ? I.encodeFunctionData("multicall", [deadline, [swap, unwrap]]) : I.encodeFunctionData("multicall", [[swap, unwrap]]);
+  return { to: p.router, data, value: 0n };
+}
+
+// Jumper = LI.FI public API
+async function quoteLifi(ethIn, amountIn, user, bps, fetchFn) {
+  const from = ethIn ? ZERO : USDC, to = ethIn ? USDC : ZERO;
+  const url = "https://li.quest/v1/quote?fromChain=8453&toChain=8453&fromToken=" + from + "&toToken=" + to +
+    "&fromAmount=" + amountIn + "&fromAddress=" + user + "&toAddress=" + user + "&slippage=" + (bps / 10000) + "&integrator=swapbase";
+  const r = await fetchFn(url); const j = await r.json();
+  if (!r.ok || !j.estimate || !j.transactionRequest) throw new Error((j && j.message) || "No route");
+  const tr = j.transactionRequest;
+  if (A(tr.to) !== LIFI_DIAMOND) throw new Error("Unexpected router address (skipped for your safety)");
+  return {
+    out: BigInt(j.estimate.toAmount), minOut: BigInt(j.estimate.toAmountMin),
+    spender: A(j.estimate.approvalAddress || tr.to), via: j.toolDetails && j.toolDetails.name || j.tool || "",
+    tx: { to: A(tr.to), data: tr.data, value: BigInt(tr.value || "0") }
+  };
+}
+
+// Velora (ParaSwap) public Market API, GET /swap
+async function quoteVelora(ethIn, amountIn, user, bps, fetchFn) {
+  const src = ethIn ? NATIVE_VELORA : USDC, dst = ethIn ? USDC : NATIVE_VELORA;
+  const url = "https://api.velora.xyz/swap?srcToken=" + src + "&destToken=" + dst + "&amount=" + amountIn +
+    "&srcDecimals=" + (ethIn ? 18 : 6) + "&destDecimals=" + (ethIn ? 6 : 18) + "&side=SELL&network=8453&slippage=" + bps +
+    "&userAddress=" + user + "&version=6.2&partner=swapbase";
+  const r = await fetchFn(url); const j = await r.json();
+  if (!r.ok || !j.priceRoute || !j.txParams) throw new Error((j && (j.details || j.errorType || j.error)) || "No route");
+  const tp = j.txParams, out = BigInt(j.priceRoute.destAmount);
+  if (A(tp.to) !== VELORA_AUGUSTUS) throw new Error("Unexpected router address (skipped for your safety)");
+  return {
+    out, minOut: minOutOf(out, bps), spender: A(tp.to), via: "",
+    tx: { to: A(tp.to), data: tp.data, value: BigInt(tp.value || "0") }
+  };
+}
+
+// quotes far better than the median of the others are flagged and never auto-selected
+function flagOutliers(quotes) {
+  const ok = Object.values(quotes).filter(q => q.ok).map(q => q.out).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  if (ok.length < 3) return;
+  const med = ok[Math.floor(ok.length / 2)];
+  for (const q of Object.values(quotes)) if (q.ok && q.out * 1000n > med * 1030n) q.suspicious = true;
+}
+function pickBest(quotes) {
+  let best = null;
+  for (const id of ORDER) { const q = quotes[id]; if (q && q.ok && !q.suspicious && (!best || q.out > quotes[best].out)) best = id; }
+  return best;
+}
+/*CORE-END*/
+
+/* ---------------- UI / wallet ---------------- */
+const $ = id => document.getElementById(id);
+const S = { ethIn: true, bps: 50, account: null, bp: null, signer: null, chainOk: false, quotes: {}, sel: null, amountIn: 0n,
+            balEth: 0n, balUsdc: 0n, allowance: 0n, busy: false, qid: 0, manual: false };
+const rpcs = RPCS.map(u => new E.JsonRpcProvider(u, CHAIN_ID, { staticNetwork: E.Network.from(CHAIN_ID) }));
+async function withRpc(fn) {
+  let last;
+  for (const p of rpcs) { try { return await fn(p); } catch (e) { if (e && e.code === "CALL_EXCEPTION") throw e; last = e; } }
+  throw last || new Error("RPC unavailable");
+}
+const eth = window.ethereum;
+const fmt = (v, dec, show) => { const s = E.formatUnits(v, dec); const [i, f = ""] = s.split("."); return (i.replace(/\B(?=(\d{3})+(?!\d))/g, ",")) + (show ? "." + f.padEnd(show, "0").slice(0, show) : ""); };
+const symIn = () => S.ethIn ? "ETH" : "USDC", symOut = () => S.ethIn ? "USDC" : "ETH";
+const decIn = () => S.ethIn ? 18 : 6, decOut = () => S.ethIn ? 6 : 18;
+const showOut = () => S.ethIn ? 4 : 6;
+const short = a => a.slice(0, 6) + "…" + a.slice(-4);
+function setStatus(html, cls) { $("status").innerHTML = html ? '<div class="msg ' + (cls || "") + '">' + html + '</div>' : ""; }
+const errText = e => String((e && (e.shortMessage || e.reason || e.message)) || e).replace(/\(.*$/, "").slice(0, 180);
+
+function parseAmt() {
+  const v = $("amt").value.trim().replace(",", ".");
+  if (!v || !/^\d*\.?\d*$/.test(v) || v === ".") return 0n;
+  const [i, f = ""] = v.split(".");
+  try { return E.parseUnits(i + (f ? "." + f.slice(0, decIn()) : ""), decIn()); } catch { return 0n; }
+}
+
+function renderLabels() {
+  $("symIn").textContent = symIn(); $("symOut").textContent = symOut();
+  $("icoIn").className = "ico " + (S.ethIn ? "eth" : "usdc"); $("icoIn").textContent = S.ethIn ? "Ξ" : "$";
+  $("icoOut").className = "ico " + (S.ethIn ? "usdc" : "eth"); $("icoOut").textContent = S.ethIn ? "$" : "Ξ";
+  const bIn = S.ethIn ? S.balEth : S.balUsdc, bOut = S.ethIn ? S.balUsdc : S.balEth;
+  $("balIn").textContent = S.account ? fmt(bIn, decIn(), showOut() === 4 && S.ethIn ? 5 : 2) : "–";
+  $("balOut").textContent = S.account ? fmt(bOut, decOut(), S.ethIn ? 2 : 5) : "–";
+}
+
+function renderProvs() {
+  const html = ORDER.map(id => {
+    const p = PROV[id], q = S.quotes[id];
+    let right = '<span style="color:var(--muted);font-weight:600;font-size:12.5px">' + (q && q.loading ? "loading…" : "–") + '</span>', tags = "", cls = "prov";
+    if (id === S.sel) cls += " sel";
+    if (q && q.ok) {
+      const best = pickBest(S.quotes) === id;
+      if (best) tags += '<span class="tag best">BEST</span>';
+      if (q.suspicious) tags += '<span class="tag warn">CHECK</span>';
+      right = fmt(q.out, decOut(), showOut()) + " " + symOut() + "<small>min " + fmt(q.minOut, decOut(), showOut()) + "</small>";
+    } else if (q && q.err) { cls += " err"; right = q.err; }
+    return '<button class="' + cls + '" data-id="' + id + '"><span class="dot"></span><span><span class="nm">' + p.name + tags + '</span><br><span class="ds">' + p.desc + '</span></span><span class="out">' + right + '</span></button>';
+  }).join("");
+  $("provs").innerHTML = html;
+  $("provs").querySelectorAll(".prov").forEach(b => b.onclick = () => { if (S.quotes[b.dataset.id] && S.quotes[b.dataset.id].ok) { S.sel = b.dataset.id; S.manual = true; renderAll(); refreshAllowance().then(renderAct); } });
+}
+
+function renderDet() {
+  const q = S.sel && S.quotes[S.sel];
+  if (!q || !q.ok || S.amountIn === 0n) { $("det").innerHTML = ""; $("outAmt").value = ""; return; }
+  $("outAmt").value = fmt(q.out, decOut(), showOut()).replace(/,/g, "");
+  const inF = Number(E.formatUnits(S.amountIn, decIn())), outF = Number(E.formatUnits(q.out, decOut()));
+  const rate = S.ethIn ? outF / inF : inF / outF;
+  $("det").innerHTML =
+    "<div><span>Rate</span><span>1 ETH ≈ " + rate.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " USDC</span></div>" +
+    "<div><span>Minimum received</span><span>" + fmt(q.minOut, decOut(), showOut()) + " " + symOut() + "</span></div>" +
+    "<div><span>Provider</span><span>" + PROV[S.sel].name + (q.via ? " · " + q.via : "") + "</span></div>";
+}
+
+const validQ = q => !!(q && q.ok && q.amountIn === S.amountIn && q.ethIn === S.ethIn && q.bps === S.bps);
+function needApprove() {
+  const q = S.sel && S.quotes[S.sel];
+  return !S.ethIn && validQ(q) && S.allowance < S.amountIn;
+}
+function renderAct() {
+  const b = $("act"); b.disabled = true; b.textContent = "";
+  const set = (t, en) => { b.innerHTML = t; b.disabled = !en; };
+  if (S.busy) return;
+  if (!eth) return set("No wallet found", false);
+  if (!S.account) return set("Connect wallet", true);
+  if (!S.chainOk) return set("Switch to Base", true);
+  if (S.amountIn === 0n) return set("Enter an amount", false);
+  const bal = S.ethIn ? S.balEth : S.balUsdc;
+  if (S.amountIn > bal) return set("Insufficient " + symIn() + " balance", false);
+  const q = S.sel && S.quotes[S.sel];
+  if (!validQ(q)) return set(Object.values(S.quotes).some(x => x.loading) || (q && q.ok) ? '<span class="spin"></span>Getting quotes…' : "No route available", false);
+  if (needApprove()) return set("Approve USDC on " + PROV[S.sel].name, true);
+  set("Swap on " + PROV[S.sel].name, true);
+}
+function renderAll() { renderLabels(); renderProvs(); renderDet(); renderAct(); $("connectTop").textContent = S.account ? short(S.account) : "Connect wallet"; $("netChip").textContent = S.account && !S.chainOk ? "Wrong network" : "Base"; }
+
+/* ---- quoting ---- */
+let timer = null;
+function scheduleQuote(delay, keep) { clearTimeout(timer); timer = setTimeout(() => getQuotes(keep), delay === undefined ? 450 : delay); }
+async function getQuotes(keep) {
+  const my = ++S.qid;
+  S.amountIn = parseAmt();
+  if (S.amountIn === 0n) { S.quotes = {}; S.sel = null; S.manual = false; renderAll(); return; }
+  if (!keep) { S.quotes = {}; ORDER.forEach(id => S.quotes[id] = { loading: true }); }
+  renderAll();
+  const user = S.account, amountIn = S.amountIn, ethIn = S.ethIn, bps = S.bps;
+  const done = (id, q) => { if (my !== S.qid) return; q.amountIn = amountIn; q.ethIn = ethIn; q.bps = bps; S.quotes[id] = q; flagOutliers(S.quotes); const stay = S.manual && S.sel && S.quotes[S.sel] && S.quotes[S.sel].ok && !S.quotes[S.sel].suspicious; if (!stay) S.sel = pickBest(S.quotes); renderAll(); refreshAllowance().then(renderAct); };
+  const dl = Math.floor(Date.now() / 1000) + 1200;
+  ["uniswap", "pancake", "aerodrome"].forEach(id => {
+    withRpc(rpc => quoteDex(id, ethIn, amountIn, rpc)).then(b => {
+      const minOut = minOutOf(b.out, bps);
+      done(id, { ok: true, out: b.out, minOut, tier: b.tier, via: "", build: u => buildDex(id, ethIn, amountIn, minOut, b.tier, u, BigInt(dl)) });
+    }).catch(e => done(id, { err: errText(e) }));
+  });
+  if (!user) {
+    ["jumper", "velora"].forEach(id => done(id, { err: "Connect wallet to quote" }));
+  } else {
+    quoteLifi(ethIn, amountIn, user, bps, fetch).then(q => done("jumper", { ok: true, ...q })).catch(e => done("jumper", { err: errText(e) }));
+    quoteVelora(ethIn, amountIn, user, bps, fetch).then(q => done("velora", { ok: true, ...q })).catch(e => done("velora", { err: errText(e) }));
+  }
+}
+
+async function refreshBalances() {
+  if (!S.account) { S.balEth = S.balUsdc = 0n; return; }
+  try {
+    const [b, u] = await withRpc(async rpc => [await rpc.getBalance(S.account), await new E.Contract(USDC, ERC20, rpc).balanceOf(S.account)]);
+    S.balEth = b; S.balUsdc = u;
+  } catch (e) { /* keep old values */ }
+}
+async function refreshAllowance() {
+  S.allowance = 0n;
+  const q = S.sel && S.quotes[S.sel];
+  if (!S.account || S.ethIn || !q || !q.ok) return;
+  const spender = q.spender || PROV[S.sel].router;
+  try { S.allowance = await withRpc(rpc => new E.Contract(USDC, ERC20, rpc).allowance(S.account, spender)); } catch (e) {}
+}
+
+/* ---- wallet ---- */
+async function ensureBase() {
+  const id = parseInt(await eth.request({ method: "eth_chainId" }), 16);
+  if (id === CHAIN_ID) return true;
+  try { await eth.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x2105" }] }); }
+  catch (e) {
+    if (e && (e.code === 4902 || /Unrecognized chain/i.test(e.message || ""))) {
+      await eth.request({ method: "wallet_addEthereumChain", params: [{ chainId: "0x2105", chainName: "Base", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: [RPCS[0]], blockExplorerUrls: [EXPLORER] }] });
+    } else throw e;
+  }
+  return parseInt(await eth.request({ method: "eth_chainId" }), 16) === CHAIN_ID;
+}
+async function connect() {
+  if (!eth) { setStatus("No browser wallet found. Open this page in MetaMask, Coinbase Wallet or another wallet browser.", "bad"); return; }
+  try {
+    const accs = await eth.request({ method: "eth_requestAccounts" });
+    S.account = E.getAddress(accs[0]);
+    S.chainOk = await ensureBase();
+    S.bp = new E.BrowserProvider(eth, "any"); S.signer = await S.bp.getSigner();
+    setStatus("");
+  } catch (e) { setStatus(errText(e), "bad"); }
+  await refreshBalances(); renderAll(); scheduleQuote(0);
+}
+if (eth) {
+  eth.on && eth.on("accountsChanged", a => { S.account = a[0] ? E.getAddress(a[0]) : null; S.signer = null; S.quotes = {}; S.sel = null; S.manual = false; S.qid++; (S.account && S.bp ? S.bp.getSigner().then(s => { S.signer = s; }) : Promise.resolve()).then(refreshBalances).then(() => { renderAll(); scheduleQuote(0); }); });
+  eth.on && eth.on("chainChanged", async id => { S.chainOk = parseInt(id, 16) === CHAIN_ID; renderAll(); });
+}
+
+/* ---- sending ---- */
+// sends tx with the Builder Code suffix; if the tagged version cannot be estimated, falls back to the plain one
+async function sendTx(tx) {
+  let data = tx.data, gas;
+  const tagged = withBuilderCode(tx.data);
+  try { gas = await S.bp.estimateGas({ from: S.account, to: tx.to, data: tagged, value: tx.value }); data = tagged; }
+  catch (e1) { gas = await S.bp.estimateGas({ from: S.account, to: tx.to, data: tx.data, value: tx.value }); }
+  return S.signer.sendTransaction({ to: tx.to, data, value: tx.value, gasLimit: gas * 125n / 100n });
+}
+const link = h => '<a target="_blank" rel="noopener" href="' + EXPLORER + '/tx/' + h + '">' + h.slice(0, 10) + '…</a>';
+
+async function onAct() {
+  if (!S.account) return connect();
+  if (!S.chainOk) { try { S.chainOk = await ensureBase(); } catch (e) { setStatus(errText(e), "bad"); } renderAll(); return; }
+  const q = S.sel && S.quotes[S.sel]; if (!validQ(q)) return;
+  S.busy = true; $("act").disabled = true;
+  try {
+    if (needApprove()) {
+      $("act").innerHTML = '<span class="spin"></span>Confirm approval in wallet…';
+      const spender = q.spender || PROV[S.sel].router;
+      const tx = await sendTx({ to: USDC, data: ERC20.encodeFunctionData("approve", [spender, S.amountIn]), value: 0n });
+      setStatus('<span class="spin"></span>Approval sent: ' + link(tx.hash));
+      await tx.wait(); await refreshAllowance();
+      setStatus("USDC approved for exactly " + fmt(S.amountIn, 6, 2) + " USDC. Now press Swap.", "ok");
+      return;
+    }
+    let tx = q.tx, minOut = q.minOut;
+    if (PROV[S.sel].kind === "lifi" || PROV[S.sel].kind === "velora") {       // fresh calldata right before sending
+      $("act").innerHTML = '<span class="spin"></span>Refreshing quote…';
+      const f = PROV[S.sel].kind === "lifi" ? quoteLifi : quoteVelora;
+      const fresh = await f(S.ethIn, S.amountIn, S.account, S.bps, fetch);
+      if (fresh.minOut * 1000n < q.minOut * 995n) {
+        S.quotes[S.sel] = { ok: true, ...fresh }; renderAll();
+        throw new Error("The price moved. Please review the updated quote and press Swap again.");
+      }
+      tx = fresh.tx; minOut = fresh.minOut;
+    } else {
+      tx = q.build(S.account);                                                 // deadline = 20 min after the quote
+    }
+    $("act").innerHTML = '<span class="spin"></span>Confirm swap in wallet…';
+    const sent = await sendTx(tx);
+    setStatus('<span class="spin"></span>Swap sent: ' + link(sent.hash) + " (waiting for confirmation…)");
+    const rc = await sent.wait();
+    if (rc && rc.status === 1) setStatus("✅ Swap confirmed: " + link(sent.hash) + ". You receive at least " + fmt(minOut, decOut(), showOut()) + " " + symOut() + ".", "ok");
+    else setStatus("Swap failed on-chain: " + link(sent.hash), "bad");
+    await refreshBalances();
+  } catch (e) {
+    setStatus(/user rejected|ACTION_REJECTED|denied/i.test(String(e && (e.code || e.message))) ? "Transaction cancelled." : errText(e), "bad");
+  } finally {
+    S.busy = false; await refreshBalances(); await refreshAllowance(); renderAll();
+  }
+}
+
+/* ---- events ---- */
+$("act").onclick = onAct; $("connectTop").onclick = connect;
+$("amt").oninput = () => { S.amountIn = parseAmt(); S.qid++; S.quotes = {}; S.sel = null; S.manual = false; renderAll(); scheduleQuote(); };
+$("flip").onclick = () => { S.ethIn = !S.ethIn; $("amt").value = ""; S.quotes = {}; S.sel = null; S.manual = false; S.amountIn = 0n; setStatus(""); renderAll(); };
+$("refresh").onclick = () => scheduleQuote(0, true);
+$("maxBtn").onclick = () => {
+  if (!S.account) return;
+  let v = S.ethIn ? S.balEth - E.parseEther("0.0003") : S.balUsdc;   // keep a little ETH for gas
+  if (v < 0n) v = 0n;
+  $("amt").value = E.formatUnits(v, decIn()); S.amountIn = v; S.qid++; S.quotes = {}; S.sel = null; S.manual = false; renderAll(); scheduleQuote(0);
+};
+$("slip").querySelectorAll("button").forEach(b => b.onclick = () => {
+  S.bps = Number(b.dataset.b); $("slip").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); S.qid++; S.quotes = {}; S.sel = null; S.manual = false; renderAll(); scheduleQuote(0);
+});
+setInterval(() => { if (!document.hidden && S.amountIn > 0n && !S.busy) scheduleQuote(0, true); }, 25000);
+
+(async function init() {
+  renderAll();
+  if (eth) { try { const a = await eth.request({ method: "eth_accounts" }); if (a[0]) { S.account = E.getAddress(a[0]); S.bp = new E.BrowserProvider(eth, "any"); S.signer = await S.bp.getSigner(); S.chainOk = parseInt(await eth.request({ method: "eth_chainId" }), 16) === CHAIN_ID; await refreshBalances(); } } catch (e) {} }
+  renderAll();
+})();
+</script>
+</body>
+</html>
