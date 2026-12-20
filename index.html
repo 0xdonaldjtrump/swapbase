@@ -3,73 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SwapBase — ETH ⇄ USDC on Base, your choice of DEX</title>
-<meta name="description" content="SwapBase: swap ETH and USDC on Base. Compare Uniswap, PancakeSwap, Aerodrome, Jumper and Velora and pick the one you want.">
-<meta name="theme-color" content="#0a1020">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230052ff'/%3E%3Cpath d='M18 24h26l-7-7M46 40H20l7 7' stroke='%23fff' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>SwapBase — swap tokens on Base, your choice of DEX</title>
+<meta name="description" content="SwapBase: swap ETH, USDC and Base memecoins. Compare Uniswap, PancakeSwap, Aerodrome, Jumper and Velora and pick the one you want.">
+<meta name="theme-color" content="#070c18">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
+/* self-hosted fonts: Sora (brand, headings, buttons) + Inter (interface) */
+@font-face{font-family:"Sora";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/sora-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Sora";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/sora-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Sora";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/sora-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Sora";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/sora-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Sora";font-weight:800;font-style:normal;font-display:swap;src:url(fonts/sora-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Sora";font-weight:800;font-style:normal;font-display:swap;src:url(fonts/sora-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/inter-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/inter-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/inter-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/inter-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
 :root{
-  --bg:#070c18; --bg2:#0d1528; --card:#111b33; --card2:#16223f; --line:#24335a; --ink:#eaf0ff; --muted:#8e9bbd;
-  --blue:#2f6bff; --blue2:#0052ff; --good:#22d37f; --warn:#ffb020; --bad:#ff5a67; --r:18px; --shadow:0 18px 50px rgba(0,0,0,.45);
+  --bg:#060b17; --bg2:#0c1427; --card:#101a33; --card2:#152140; --line:#223158; --ink:#eef3ff; --muted:#8c9abe;
+  --blue:#2f6bff; --blue2:#0046e6; --good:#22d37f; --warn:#ffb020; --bad:#ff5a67; --r:20px; --shadow:0 24px 60px rgba(0,0,0,.5);
+  --head:"Sora","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:
-  radial-gradient(900px 500px at 15% -10%,rgba(47,107,255,.28),transparent 60%),
-  radial-gradient(700px 420px at 100% 100%,rgba(34,211,127,.10),transparent 60%),var(--bg);min-height:100vh}
+body{font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased;background:
+  radial-gradient(1000px 560px at 12% -12%,rgba(47,107,255,.30),transparent 60%),
+  radial-gradient(760px 460px at 100% 105%,rgba(34,211,127,.10),transparent 60%),var(--bg);min-height:100vh}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:#8fb2ff}
 .hidden{display:none!important}
-.top{display:flex;align-items:center;gap:10px;padding:14px 20px;max-width:900px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}
-.brand svg{width:34px;height:34px}
+
+/* header: big logo + wordmark, language switch, wallet */
+.top{display:flex;align-items:center;gap:14px;padding:18px 24px;max-width:1000px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+.mark{width:56px;height:56px;flex:none;filter:drop-shadow(0 8px 22px rgba(47,107,255,.55))}
+.bt{display:flex;flex-direction:column;line-height:1}
+.wm{font-family:var(--head);font-weight:800;font-size:32px;letter-spacing:-.8px}
+.wm b{font-weight:800;background:linear-gradient(90deg,#6f9bff,#2f6bff 55%,#00c2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{margin-top:6px;font-size:12.5px;font-weight:500;letter-spacing:.2px;color:var(--muted)}
 .sp{flex:1}
-.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600}
 .chip:hover{border-color:#3a4f86}
-.wrap{max-width:480px;margin:0 auto;padding:6px 16px 40px}
-.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
-h1{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-.4px;text-align:center}
-.sub{text-align:center;color:var(--muted);margin:0 0 18px;font-size:14.5px}
-.box{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.box label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+#connectTop{font-family:var(--head);font-weight:600}
+.lang{position:relative;display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{position:relative;z-index:1;flex:1;min-width:66px;display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 10px;border:0;background:transparent;font-weight:700;font-size:12.5px;color:var(--muted);border-radius:999px;transition:color .2s}
+.lang button.on{color:#fff}
+.lang .thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:linear-gradient(180deg,#3d78ff,var(--blue2));box-shadow:0 4px 14px rgba(0,82,255,.4);transition:transform .28s cubic-bezier(.4,.2,.2,1)}
+.lang[data-l="pl"] .thumb{transform:translateX(100%)}
+.flag{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+
+.wrap{max-width:500px;margin:0 auto;padding:6px 16px 48px;position:relative;z-index:1}
+h1{font-family:var(--head);font-weight:800;font-size:34px;line-height:1.1;margin:16px 0 8px;letter-spacing:-.9px;text-align:center}
+.sub{text-align:center;color:var(--muted);margin:0 0 20px;font-size:15px}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.box{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.box label{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:500;color:var(--muted);margin-bottom:8px}
 .row{display:flex;align-items:center;gap:10px}
-.amt{flex:1;min-width:0;background:transparent;border:0;outline:0;font-size:28px;font-weight:700;padding:0}
-.amt::placeholder{color:#4a5a86}
-.tok{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 7px;font-weight:800}
-.ico{width:26px;height:26px;border-radius:50%;display:block;object-fit:cover}
-#bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
-#bg img{position:absolute;border-radius:22%;opacity:.2;will-change:transform;animation:float var(--d) ease-in-out var(--dl) infinite alternate}
-@keyframes float{from{transform:translate3d(0,0,0) rotate(var(--r0))}to{transform:translate3d(var(--dx),var(--dy),0) rotate(var(--r1))}}
-@media (prefers-reduced-motion:reduce){#bg img{animation:none}}
-.top,.wrap{position:relative;z-index:1}
-.credit{font-size:11px;color:#5f6e96;margin-top:10px;text-align:center}
-.maxb{background:transparent;border:1px solid var(--line);color:#8fb2ff;border-radius:8px;font-size:12px;font-weight:800;padding:2px 8px}
-.flip{display:grid;place-items:center;margin:-10px auto;position:relative;z-index:2;width:38px;height:38px;border-radius:12px;background:var(--card);border:3px solid var(--bg2);outline:1px solid var(--line);font-size:18px;font-weight:900}
+.amt{flex:1;min-width:0;background:transparent;border:0;outline:0;font-family:var(--head);font-size:28px;font-weight:600;padding:0}
+.amt::placeholder{color:#44547f}
+.tok{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 7px;font-family:var(--head);font-weight:700;font-size:15px;cursor:pointer}
+.tok:hover{border-color:#4a63a3}
+.tok .chev{font-size:10px;color:var(--muted);margin-left:1px}
+.ico{width:28px;height:28px;border-radius:50%;display:block;object-fit:cover;background:#1a2749}
+.maxb{background:transparent;border:1px solid var(--line);color:#8fb2ff;border-radius:8px;font-size:11.5px;font-weight:700;padding:2px 8px}
+.flip{display:grid;place-items:center;margin:-12px auto;position:relative;z-index:2;width:40px;height:40px;border-radius:13px;background:var(--card);border:3px solid var(--bg2);outline:1px solid var(--line);font-size:18px;font-weight:800}
 .flip:hover{background:var(--card2)}
-.sec{margin-top:14px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sec{margin-top:16px;font-size:12.5px;font-weight:500;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
 .provs{display:grid;gap:8px;margin-top:8px}
-.prov{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;width:100%}
+.prov{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px 13px;text-align:left;width:100%}
 .prov:hover{border-color:#3a4f86}
 .prov.sel{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
 .prov .dot{width:16px;height:16px;border-radius:50%;border:2px solid #4a5a86;flex:none}
 .prov.sel .dot{border-color:var(--blue);background:radial-gradient(circle,var(--blue) 45%,transparent 50%)}
-.prov .nm{font-weight:800;font-size:14.5px}
+.prov .nm{font-family:var(--head);font-weight:700;font-size:14.5px}
 .prov .ds{font-size:11.5px;color:var(--muted)}
-.prov .out{margin-left:auto;text-align:right;font-weight:800;font-size:14.5px;white-space:nowrap}
-.prov .out small{display:block;font-weight:600;font-size:11.5px;color:var(--muted)}
-.tag{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
-.tag.best{background:rgba(34,211,127,.16);color:var(--good)}
-.tag.warn{background:rgba(255,176,32,.16);color:var(--warn)}
+.prov .out{margin-left:auto;text-align:right;font-family:var(--head);font-weight:700;font-size:14px;white-space:nowrap}
+.prov .out small{display:block;font-family:var(--body);font-weight:500;font-size:11.5px;color:var(--muted)}
+.tagc{display:inline-block;font-family:var(--body);font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.tagc.best{background:rgba(34,211,127,.16);color:var(--good)}
+.tagc.warn{background:rgba(255,176,32,.16);color:var(--warn)}
+.tagc.meme{background:rgba(255,90,167,.16);color:#ff7fc0}
 .prov.err{opacity:.6}
-.prov.err .out{color:var(--muted);font-weight:600;font-size:12.5px;max-width:150px;white-space:normal}
-.slip{display:flex;gap:6px}
-.slip button{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:4px 9px;font-size:12.5px;font-weight:800;color:var(--muted)}
+.prov.err .out{color:var(--muted);font-family:var(--body);font-weight:500;font-size:12.5px;max-width:150px;white-space:normal}
+.slip{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.slip button{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:4px 9px;font-size:12.5px;font-weight:700;color:var(--muted)}
 .slip button.on{border-color:var(--blue);color:#fff}
 .det{margin-top:12px;font-size:13px;color:#b8c3e0;display:grid;gap:6px}
 .det div{display:flex;justify-content:space-between;gap:10px}
 .det span:first-child{color:var(--muted)}
-.btn{background:linear-gradient(180deg,#3d78ff,var(--blue2));color:#fff;border:0;border-radius:14px;padding:15px 22px;font-weight:800;font-size:17px;box-shadow:0 8px 24px rgba(0,82,255,.35);width:100%;margin-top:14px}
+.det span:last-child{text-align:right}
+.btn{background:linear-gradient(180deg,#3d78ff,var(--blue2));color:#fff;border:0;border-radius:16px;padding:16px 22px;font-family:var(--head);font-weight:700;font-size:16.5px;box-shadow:0 10px 28px rgba(0,82,255,.38);width:100%;margin-top:16px}
 .btn:hover{filter:brightness(1.08)}
 .btn:disabled{opacity:.5;cursor:default;filter:none}
 .spin{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;display:inline-block;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:7px}
@@ -77,59 +107,198 @@ h1{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-.4px;text-al
 .msg{margin-top:12px;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;border:1px solid var(--line);background:var(--card2)}
 .msg.ok{border-color:rgba(34,211,127,.5)}
 .msg.bad{border-color:rgba(255,90,103,.55);color:#ffb3ba}
-.note{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.55;text-align:center}
+.warnbox{margin-top:12px;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;border:1px solid rgba(255,176,32,.45);background:rgba(255,176,32,.08);color:#ffd68a}
+.tokinfo{margin-top:12px;font-size:11.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center}
+.note{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.6;text-align:center}
+.credit{font-size:11px;color:#5f6e96;margin-top:10px;text-align:center}
+
+/* floating token logos */
+#bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+#bg img{position:absolute;border-radius:22%;opacity:.2;will-change:transform;animation:float var(--d) ease-in-out var(--dl) infinite alternate}
+@keyframes float{from{transform:translate3d(0,0,0) rotate(var(--r0))}to{transform:translate3d(var(--dx),var(--dy),0) rotate(var(--r1))}}
+@media (prefers-reduced-motion:reduce){#bg img{animation:none}.lang .thumb{transition:none}}
+.top{position:relative;z-index:1}
+
+/* token picker */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(3,6,14,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+.panel{width:100%;max-width:440px;max-height:min(640px,88vh);display:flex;flex-direction:column;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.panel header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 8px;font-family:var(--head);font-weight:700;font-size:17px}
+.xbtn{background:transparent;border:0;font-size:22px;color:var(--muted);line-height:1}
+.srch{margin:6px 16px 8px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;outline:0;width:calc(100% - 32px);font-size:14.5px}
+.list{overflow:auto;padding:0 8px 12px}
+.list h4{margin:12px 10px 4px;font-size:11.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.trow{display:flex;align-items:center;gap:12px;width:100%;background:transparent;border:0;border-radius:12px;padding:9px 10px;text-align:left}
+.trow:hover{background:var(--card2)}
+.trow.cur{background:rgba(47,107,255,.14)}
+.trow .s{font-family:var(--head);font-weight:700;font-size:15px}
+.trow .n{font-size:12px;color:var(--muted)}
+
+/* tabs, wallet menu, bridge */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
+.tabs button{background:transparent;border:0;border-radius:10px;padding:9px 6px;font-family:var(--head);font-weight:700;font-size:14.5px;color:var(--muted)}
+.tabs button.on{background:linear-gradient(180deg,#3d78ff,var(--blue2));color:#fff;box-shadow:0 4px 14px rgba(0,82,255,.35)}
+#connectTop{display:inline-flex;align-items:center;gap:8px}
+.wico{width:20px;height:20px;border-radius:6px;display:block}
+.wdot{width:9px;height:9px;border-radius:50%;background:var(--good);display:block}
+.wicoL{width:34px;height:34px;border-radius:10px;flex:none}
+.wdotL{width:34px;height:34px;border-radius:10px;background:var(--card2);border:1px solid var(--line);flex:none}
+.menu{position:fixed;z-index:60;min-width:250px;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px}
+.menu .mh{display:flex;align-items:center;gap:10px;padding:8px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.menu .mh b{font-family:var(--head);font-size:14px;display:block}.menu .mh span{font-size:12px;color:var(--muted)}
+.menu button,.menu a{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:10px;font-size:14px;color:var(--ink);text-decoration:none}
+.menu button:hover,.menu a:hover{background:var(--card2)}
+.menu .danger{color:#ff8a94}
+.wnone{margin:8px 14px;color:var(--muted);font-size:14px;line-height:1.5}
+.wlinks{display:flex;flex-wrap:wrap;gap:8px;margin:6px 14px 14px}
+.wlinks a{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;text-decoration:none}
+.chainbtn{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-family:var(--head);font-weight:700;font-size:15px;text-align:left}
+.chainbtn:hover{border-color:#3a4f86}
+.chainbtn .cn{flex:1}
+.clogo{width:26px;height:26px;border-radius:50%;background:var(--card2);flex:none;object-fit:cover;display:block}
+.btok{display:flex;gap:6px}
+.btok button{display:flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:5px 11px 5px 6px;font-family:var(--head);font-weight:700;font-size:14px;color:var(--muted)}
+.btok button img{width:22px;height:22px;border-radius:50%}
+.btok button.on{border-color:var(--blue);color:#fff;box-shadow:0 0 0 1px var(--blue) inset}
+.tokfix{display:flex;align-items:center;gap:7px;font-family:var(--head);font-weight:700;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px}
+.tokfix img{width:22px;height:22px;border-radius:50%}
+.btnrow{display:flex;gap:8px;margin-top:10px}
+.btnrow button{flex:1}
+.small{font-size:12.5px;color:var(--muted)}
+
+/* limit orders */
+.limitbox{margin-top:14px}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--blue)}
+#limFields{margin-top:10px}
+#limFields .amt{font-size:22px}
+#swapPane.limit #act{display:none}
+#swapPane:not(.limit) #limSet{display:none}
+.ord{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+.ord.hit{border-color:rgba(34,211,127,.6)}
+.ord .ot{flex:1;font-size:13.5px;line-height:1.4}.ord .ot small{display:block;color:var(--muted);font-size:12px}
+.ord button{border:1px solid var(--line);background:var(--bg2);border-radius:9px;padding:6px 10px;font-weight:700;font-size:13px}
+.ord button.go{background:linear-gradient(180deg,#3d78ff,var(--blue2));border-color:transparent;color:#fff}
+.ordcard h3{margin:0 0 4px;font-family:var(--head);font-size:16px}
+@media (max-width:640px){
+  .top{flex-wrap:wrap;padding:14px 14px 4px;gap:10px 10px}
+  .brand{gap:10px}.mark{width:46px;height:46px}.wm{font-size:26px}.tag{font-size:11.5px}
+  .lang button{min-width:54px;padding:6px 8px}
+  h1{font-size:28px}
+}
 </style>
 </head>
 <body>
 <div id="bg" aria-hidden="true"></div>
 <header class="top">
-  <div class="brand">
-    <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0052ff"/><path d="M18 24h26l-7-7M46 40H20l7 7" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    SwapBase
-  </div>
+  <a class="brand" href="./" aria-label="SwapBase">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="8" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5b93ff"/><stop offset="1" stop-color="#0040d6"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lg)"/><path d="M6 24C14 6 38 0 58 12v-4C40-2 14 2 6 24z" fill="#fff" opacity=".14"/><path d="M15 24.5h30M37.5 16.5l8 8-8 8M49 39.5H19M26.5 31.5l-8 8 8 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="bt"><span class="wm">Swap<b>Base</b></span><span class="tag" data-i18n="tagline"></span></span>
+  </a>
   <div class="sp"></div>
-  <span class="chip" id="netChip">Base</span>
-  <button class="chip" id="connectTop">Connect wallet</button>
+  <div class="lang" id="lang" data-l="en" role="group" aria-label="Language">
+    <span class="thumb"></span>
+    <button data-l="en" class="on" aria-label="English"><svg class="flag" viewBox="0 0 24 24"><defs><clipPath id="cu"><circle cx="12" cy="12" r="12"/></clipPath></defs><g clip-path="url(#cu)"><rect width="24" height="24" fill="#012169"/><path d="M0 0L24 24M24 0L0 24" stroke="#fff" stroke-width="4.8"/><path d="M0 0L24 24M24 0L0 24" stroke="#C8102E" stroke-width="1.6"/><path d="M12 0v24M0 12h24" stroke="#fff" stroke-width="8"/><path d="M12 0v24M0 12h24" stroke="#C8102E" stroke-width="4.8"/></g></svg>EN</button>
+    <button data-l="pl" aria-label="Polski"><svg class="flag" viewBox="0 0 24 24"><defs><clipPath id="cp"><circle cx="12" cy="12" r="12"/></clipPath></defs><g clip-path="url(#cp)"><rect width="24" height="12" fill="#fff"/><rect y="12" width="24" height="12" fill="#DC143C"/></g></svg>PL</button>
+  </div>
+  <button class="chip" id="connectTop" data-i18n="connect"></button>
 </header>
 
 <main class="wrap">
-  <h1>Swap ETH ⇄ USDC</h1>
-  <p class="sub">On Base. Compare five providers and pick the one you want.</p>
+  <h1 id="hero" data-i18n="hero"></h1>
+  <p class="sub" id="subt" data-i18n="sub"></p>
 
   <section class="card">
+    <div class="tabs" id="tabs" role="tablist"><button data-t="swap" class="on" data-i18n="tabSwap"></button><button data-t="bridge" data-i18n="tabBridge"></button></div>
+    <div id="swapPane">
     <div class="box">
-      <label><span>You pay</span><span>Balance: <b id="balIn">–</b> <button class="maxb" id="maxBtn">MAX</button></span></label>
+      <label><span data-i18n="youPay"></span><span><span data-i18n="balance"></span>: <b id="balIn">–</b> <button class="maxb" id="maxBtn" data-i18n="max"></button></span></label>
       <div class="row">
         <input class="amt" id="amt" inputmode="decimal" autocomplete="off" placeholder="0.0">
-        <div class="tok"><img class="ico" id="icoIn" src="icons/eth.png" alt=""><span id="symIn">ETH</span></div>
+        <button class="tok" id="tokIn"><img class="ico" id="icoIn" src="icons/eth.png" alt=""><span id="symIn">ETH</span><span class="chev">▼</span></button>
       </div>
     </div>
-    <button class="flip" id="flip" title="Switch direction">⇅</button>
+    <button class="flip" id="flip" title="⇅">⇅</button>
     <div class="box">
-      <label><span>You receive (estimate)</span><span>Balance: <b id="balOut">–</b></span></label>
+      <label><span data-i18n="youGet"></span><span><span data-i18n="balance"></span>: <b id="balOut">–</b></span></label>
       <div class="row">
         <input class="amt" id="outAmt" readonly placeholder="0.0">
-        <div class="tok"><img class="ico" id="icoOut" src="icons/usdc.png" alt=""><span id="symOut">USDC</span></div>
+        <button class="tok" id="tokOut"><img class="ico" id="icoOut" src="icons/usdc.png" alt=""><span id="symOut">USDC</span><span class="chev">▼</span></button>
       </div>
     </div>
 
-    <div class="sec"><span>Choose where to swap</span><button class="maxb" id="refresh">↻ Refresh</button></div>
+    <div class="sec"><span data-i18n="choose"></span><button class="maxb" id="refresh" data-i18n="refresh"></button></div>
     <div class="provs" id="provs"></div>
 
-    <div class="sec"><span>Max slippage</span>
-      <div class="slip" id="slip"><button data-b="10">0.1%</button><button data-b="50" class="on">0.5%</button><button data-b="100">1%</button><button data-b="200">2%</button></div>
+    <div class="sec"><span data-i18n="slippage"></span>
+      <div class="slip" id="slip"><button data-b="10">0.1%</button><button data-b="50" class="on">0.5%</button><button data-b="100">1%</button><button data-b="200">2%</button><button data-b="500">5%</button></div>
     </div>
 
     <div class="det" id="det"></div>
-    <button class="btn" id="act" disabled>Connect wallet</button>
+    <div class="limitbox">
+      <label class="chk"><input type="checkbox" id="limOn"><span data-i18n="limOn"></span></label>
+      <div id="limFields" class="hidden">
+        <div class="box"><label><span data-i18n="limTarget"></span><span id="limImplied"></span></label>
+          <div class="row"><input class="amt" id="limOut" inputmode="decimal" autocomplete="off" placeholder="0.0"><div class="tokfix"><span id="limSym">USDC</span></div></div></div>
+      </div>
+    </div>
+    <button class="btn" id="act" disabled></button>
+    <button class="btn" id="limSet" disabled data-i18n="limSet"></button>
+    <div id="memeWarn" class="warnbox hidden"></div>
     <div id="status"></div>
+    </div>
+    <div id="bridgePane" class="hidden">
+      <div class="box">
+        <label><span data-i18n="bFrom"></span><span><span data-i18n="balance"></span>: <b id="bBal">–</b> <button class="maxb" id="bMax" data-i18n="max"></button></span></label>
+        <div class="row">
+          <input class="amt" id="bAmt" inputmode="decimal" autocomplete="off" placeholder="0.0">
+          <div class="btok" id="bTok"><button data-s="ETH" class="on"><img src="icons/eth.png" alt="">ETH</button><button data-s="USDC"><img src="icons/usdc.png" alt="">USDC</button></div>
+        </div>
+        <button class="chainbtn" id="bFromChain"><img class="clogo" id="bFromLogo" alt=""><span class="cn" id="bFromName">…</span><span class="chev">▼</span></button>
+      </div>
+      <button class="flip" id="bFlip" title="⇅">⇅</button>
+      <div class="box">
+        <label><span data-i18n="bTo"></span><span></span></label>
+        <div class="row">
+          <input class="amt" id="bOut" readonly placeholder="0.0">
+          <div class="tokfix"><img id="bOutIco" src="icons/eth.png" alt=""><span id="bOutSym">ETH</span></div>
+        </div>
+        <button class="chainbtn" id="bToChain"><img class="clogo" id="bToLogo" alt=""><span class="cn" id="bToName">…</span><span class="chev">▼</span></button>
+      </div>
+      <div class="det" id="bDet"></div>
+      <button class="btn" id="bAct" disabled></button>
+      <div id="bStatus"></div>
+    </div>
   </section>
 
-  <p class="note">SwapBase takes a 0.1% fee from the amount you receive; it is already included in the estimate and shown before you confirm. Provider and network fees are separate. Swaps are executed by the selected provider's contracts on Base mainnet.
-  Quotes can change before your transaction is mined; you always receive at least the "Minimum received" amount or the swap reverts.
-  Use at your own risk and start with a small amount.</p>
-  <p class="credit">Token logos: Trust Wallet assets repository. All logos belong to their respective projects.</p>
+  <section class="card ordcard hidden" id="ordersCard"><h3 data-i18n="ordTitle"></h3><div id="ordList"></div><p class="small" data-i18n="ordNote" style="margin:10px 2px 0"></p></section>
+  <div class="tokinfo" id="tokinfo"></div>
+  <p class="note" id="swapNote" data-i18n="note"></p>
+  <p class="note hidden" id="bNote" data-i18n="bNote"></p>
+  <p class="credit" data-i18n="credit"></p>
 </main>
+
+<div class="modal hidden" id="modal">
+  <div class="panel" role="dialog" aria-modal="true">
+    <header><span data-i18n="selTok"></span><button class="xbtn" id="mClose" aria-label="Close">×</button></header>
+    <input class="srch" id="mSearch" autocomplete="off">
+    <div class="list" id="mList"></div>
+  </div>
+</div>
+
+<div class="modal hidden" id="wmodal">
+  <div class="panel" role="dialog" aria-modal="true">
+    <header><span data-i18n="wTitle"></span><button class="xbtn" id="wClose" aria-label="Close">×</button></header>
+    <div class="list" id="wList"></div>
+  </div>
+</div>
+<div class="modal hidden" id="cmodal">
+  <div class="panel" role="dialog" aria-modal="true">
+    <header><span data-i18n="selNet"></span><button class="xbtn" id="cClose" aria-label="Close">×</button></header>
+    <input class="srch" id="cSearch" autocomplete="off">
+    <div class="list" id="cList"></div>
+  </div>
+</div>
+<div class="menu hidden" id="acctMenu"></div>
 
 <script src="ethers.umd.min.js"></script>
 <script>
@@ -156,6 +325,35 @@ const FEE_WALLET = A("0x89c078659aabb231da92afc4c8506ea1c52206d1");
 const LIFI_FEE = FEE_BIPS / 10000, LIFI_INTEGRATOR = "swapbase";
 const LIFI_API_KEY = "4f9edbf1-9fda-4394-b08f-83f4ce898f1c.49cca358-d61b-44f2-81e1-f2bd10ef4a88";
 const netOf = gross => gross - gross * BigInt(FEE_BIPS) / 10000n;
+
+// Curated token list (contract addresses from Trust Wallet's Base asset list; decimals are re-checked on-chain when a token is selected)
+const TOKENS = [
+  { id: "ETH",     sym: "ETH",     name: "Ether",                native: true, dec: 18, icon: "eth" },
+  { id: "USDC",    sym: "USDC",    name: "USD Coin",             addr: USDC, dec: 6, icon: "usdc" },
+  { id: "USDT",    sym: "USDT",    name: "Tether USD",           addr: A("0xfde4c96c8593536e31f229ea8f37b2ada2699bb2"), dec: 6, icon: "usdt" },
+  { id: "DAI",     sym: "DAI",     name: "Dai",                  addr: A("0x50c5725949a6f0c72e6c4a641f24049a917db0cb"), dec: 18, icon: "dai" },
+  { id: "cbETH",   sym: "cbETH",   name: "Coinbase Wrapped Staked ETH", addr: A("0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22"), dec: 18, icon: "cbeth" },
+  { id: "AERO",    sym: "AERO",    name: "Aerodrome",            addr: A("0x940181a94a35a4569e4529a3cdfb74e38fd98631"), dec: 18, icon: "aero" },
+  { id: "VIRTUAL", sym: "VIRTUAL", name: "Virtuals Protocol",    addr: A("0x0b3e328455c4059eeb9e3f84b5543f74e24e7e1b"), dec: 18, icon: "virtual" },
+  { id: "MORPHO",  sym: "MORPHO",  name: "Morpho",               addr: A("0xbaa5cc21fd487b8fcc2f632f3f4e8d37262a0842"), dec: 18, icon: "morpho" },
+  { id: "CAKE",    sym: "CAKE",    name: "PancakeSwap",          addr: A("0x3055913c90fcc1a6ce9a358911721eeb942013a1"), dec: 18, icon: "cake" },
+  { id: "WELL",    sym: "WELL",    name: "Moonwell",             addr: A("0xa88594d404727625a9437c3f886c7643872296ae"), dec: 18, icon: "well" },
+  { id: "CLANKER", sym: "CLANKER", name: "tokenbot",             addr: A("0x1bc0c42215582d5a085795f4badbac3ff36d1bcb"), dec: 18, icon: "clanker" },
+  { id: "BRETT",   sym: "BRETT",   name: "Brett",                addr: A("0x532f27101965dd16442e59d40670faf5ebb142e4"), dec: 18, icon: "brett", meme: true },
+  { id: "DEGEN",   sym: "DEGEN",   name: "Degen",                addr: A("0x4ed4e862860bed51a9570b96d89af5e1b0efefed"), dec: 18, icon: "degen", meme: true },
+  { id: "TOSHI",   sym: "TOSHI",   name: "Toshi",                addr: A("0xac1bd2486aaf3b5c0fc3fd868558b082a531b2b4"), dec: 18, icon: "toshi", meme: true },
+  { id: "MFER",    sym: "MFER",    name: "mfercoin",             addr: A("0xe3086852a4b125803c815a158249ae468a3254ca"), dec: 18, icon: "mfer", meme: true },
+  { id: "KEYCAT",  sym: "KEYCAT",  name: "Keyboard Cat",         addr: A("0x9a26f5433671751c3276a065f57e5a02d2817973"), dec: 18, icon: "keycat", meme: true },
+  { id: "HIGHER",  sym: "HIGHER",  name: "Higher",               addr: A("0x0578d8a44db98b23bf096a382e016e29a5ce0ffe"), dec: 18, icon: "higher", meme: true },
+  { id: "MOG",     sym: "MOG",     name: "Mog Coin",             addr: A("0x2da56acb9ea78330f947bd57c54119debda7af71"), dec: 18, icon: "mog", meme: true },
+  { id: "SPX",     sym: "SPX",     name: "SPX6900",              addr: A("0x50da645f148798f68ef2d7db7c1cb22a6819bb2c"), dec: 8, icon: "spx", meme: true },
+  { id: "PEPE",    sym: "PEPE",    name: "Pepe",                 addr: A("0x698dc45e4f10966f6d1d98e3bfd7071d8144c233"), dec: 18, icon: "pepe", meme: true },
+  { id: "DOGINME", sym: "DOGINME", name: "doginme",              addr: A("0x6921b130d297cc43754afba22e5eac0fbf8db75b"), dec: 18, icon: "doginme", meme: true },
+  { id: "MIGGLES", sym: "MIGGLES", name: "Mr. Miggles",          addr: A("0xb1a03eda10342529bbf8eb700a06c60441fef25d"), dec: 18, icon: "miggles", meme: true },
+  { id: "BENJI",   sym: "BENJI",   name: "Basenji",              addr: A("0xbc45647ea894030a4e9801ec03479739fa2485f0"), dec: 18, icon: "benji", meme: true }
+];
+const tokById = id => TOKENS.find(t => t.id === id);
+const dexAddr = t => t.native ? WETH : t.addr;   // direct DEX pools hold WETH, the routers wrap/unwrap ETH themselves
 
 const QUOTER_ABI = {
   v3: ["function quoteExactInputSingle((address tokenIn,address tokenOut,uint256 amountIn,uint24 fee,uint160 sqrtPriceLimitX96) params) returns (uint256 amountOut,uint160 sqrtPriceX96After,uint32 initializedTicksCrossed,uint256 gasEstimate)"],
@@ -185,14 +383,14 @@ const IFACE = {}; for (const k in ROUTER_ABI) IFACE[k] = new E.Interface(ROUTER_
 const ERC20 = new E.Interface(["function approve(address spender,uint256 amount) returns (bool)", "function allowance(address owner,address spender) view returns (uint256)", "function balanceOf(address) view returns (uint256)"]);
 
 const PROV = {
-  uniswap:   { id: "uniswap",   name: "Uniswap v3",           desc: "Direct on-chain · SwapRouter02",  kind: "uni",     quoterKind: "v3", tierKey: "fee",         tiers: [100, 500, 3000, 10000],
+  uniswap:   { id: "uniswap",   name: "Uniswap v3",           descX: "SwapRouter02",  kind: "uni",     quoterKind: "v3", tierKey: "fee",         tiers: [100, 500, 3000, 10000],
                router: A("0x2626664c2603336e57b271c5c0b26f421741e481"), quoter: A("0x3d4e44eb1374240ce5f1b871ab261cd16335b76a") },
-  pancake:   { id: "pancake",   name: "PancakeSwap v3",       desc: "Direct on-chain · V3 pools",      kind: "pancake", quoterKind: "v3", tierKey: "fee",         tiers: [100, 500, 2500, 10000],
+  pancake:   { id: "pancake",   name: "PancakeSwap v3",       descX: "V3 pools",      kind: "pancake", quoterKind: "v3", tierKey: "fee",         tiers: [100, 500, 2500, 10000],
                router: A("0x1b81d678ffb9c0263b24a97847620c99d213eb14"), quoter: A("0xb048bbc1ee6b733fffcfb9e9cef7375518e25997") },
-  aerodrome: { id: "aerodrome", name: "Aerodrome",            desc: "Direct on-chain · Slipstream",    kind: "aero",    quoterKind: "cl", tierKey: "tickSpacing", tiers: [1, 50, 100, 200, 2000],
+  aerodrome: { id: "aerodrome", name: "Aerodrome",            descX: "Slipstream",    kind: "aero",    quoterKind: "cl", tierKey: "tickSpacing", tiers: [1, 50, 100, 200, 2000],
                router: A("0xbe6d8f0d05cc4be24d5167a3ef062215be6d18a5"), quoter: A("0x254cf9e1e6e233aa1ac962cb9b05b2cfeaae15b0") },
-  jumper:    { id: "jumper",    name: "Jumper (LI.FI)",       desc: "Aggregator · best route of many", kind: "lifi" },
-  velora:    { id: "velora",    name: "Velora (ParaSwap)",    desc: "Aggregator · best route of many", kind: "velora" }
+  jumper:    { id: "jumper",    name: "Jumper (LI.FI)",       desc: "", kind: "lifi" },
+  velora:    { id: "velora",    name: "Velora (ParaSwap)",    desc: "", kind: "velora" }
 };
 const ORDER = ["aerodrome", "uniswap", "pancake", "jumper", "velora"];   // Aerodrome first: wins ties
 
@@ -206,10 +404,11 @@ function withBuilderCode(data) {
 // minimum output in raw units for a given slippage in basis points
 const minOutOf = (out, bps) => out * BigInt(10000 - bps) / 10000n;
 
-// on-chain DEX quote: tries every fee tier / tick spacing and returns the best one
-async function quoteDex(id, ethIn, amountIn, rpc) {
+// on-chain DEX quote: tries every fee tier / tick spacing and returns the best one (single pool between the two tokens)
+async function quoteDex(id, tin, tout, amountIn, rpc) {
   const p = PROV[id];
-  const tokenIn = ethIn ? WETH : USDC, tokenOut = ethIn ? USDC : WETH;
+  const tokenIn = dexAddr(tin), tokenOut = dexAddr(tout);
+  if (tokenIn === tokenOut) throw new Error("Choose two different tokens");
   const q = new E.Contract(p.quoter, QUOTER_ABI[p.quoterKind], rpc);
   const res = await Promise.allSettled(p.tiers.map(t =>
     q.quoteExactInputSingle.staticCall({ tokenIn, tokenOut, amountIn, [p.tierKey]: t, sqrtPriceLimitX96: 0n })));
@@ -226,22 +425,21 @@ async function quoteDex(id, ethIn, amountIn, rpc) {
 }
 
 // build the swap transaction for a direct DEX provider (minOut is the amount BEFORE the SwapBase fee)
-function buildDex(id, ethIn, amountIn, minOut, tier, user, deadline) {
+function buildDex(id, tin, tout, amountIn, minOut, tier, user, deadline) {
   const p = PROV[id], I = IFACE[p.kind];
-  const tokenIn = ethIn ? WETH : USDC, tokenOut = ethIn ? USDC : WETH;
-  const base = { tokenIn, tokenOut, [p.tierKey]: tier, amountIn, amountOutMinimum: minOut, sqrtPriceLimitX96: 0n };
+  const base = { tokenIn: dexAddr(tin), tokenOut: dexAddr(tout), [p.tierKey]: tier, amountIn, amountOutMinimum: minOut, sqrtPriceLimitX96: 0n };
   const swapParams = p.kind === "uni" ? { ...base, recipient: p.router } : { ...base, recipient: p.router, deadline };
   const swap = I.encodeFunctionData("exactInputSingle", [swapParams]);      // output stays in the router ...
-  const pay = ethIn                                                          // ... which then pays the user and the fee wallet
-    ? I.encodeFunctionData("sweepTokenWithFee", [USDC, minOut, user, FEE_BIPS, FEE_WALLET])
-    : I.encodeFunctionData("unwrapWETH9WithFee", [minOut, user, FEE_BIPS, FEE_WALLET]);
+  const pay = tout.native                                                    // ... which then pays the user and the fee wallet
+    ? I.encodeFunctionData("unwrapWETH9WithFee", [minOut, user, FEE_BIPS, FEE_WALLET])
+    : I.encodeFunctionData("sweepTokenWithFee", [tout.addr, minOut, user, FEE_BIPS, FEE_WALLET]);
   const data = p.kind === "uni" ? I.encodeFunctionData("multicall", [deadline, [swap, pay]]) : I.encodeFunctionData("multicall", [[swap, pay]]);
-  return { to: p.router, data, value: ethIn ? amountIn : 0n };            // ETH in: router wraps msg.value itself
+  return { to: p.router, data, value: tin.native ? amountIn : 0n };         // ETH in: router wraps msg.value itself
 }
 
 // Jumper = LI.FI API. First try with the SwapBase integrator fee; if LI.FI rejects it, quote without fee (labelled).
-async function quoteLifi(ethIn, amountIn, user, bps, fetchFn) {
-  const from = ethIn ? ZERO : USDC, to = ethIn ? USDC : ZERO;
+async function quoteLifi(tin, tout, amountIn, user, bps, fetchFn) {
+  const from = tin.native ? ZERO : tin.addr, to = tout.native ? ZERO : tout.addr;
   const base = "https://li.quest/v1/quote?fromChain=8453&toChain=8453&fromToken=" + from + "&toToken=" + to +
     "&fromAmount=" + amountIn + "&fromAddress=" + user + "&toAddress=" + user + "&slippage=" + (bps / 10000) + "&integrator=" + LIFI_INTEGRATOR;
   const opts = LIFI_API_KEY ? { headers: { "x-lifi-api-key": LIFI_API_KEY } } : undefined;
@@ -265,10 +463,10 @@ async function quoteLifi(ethIn, amountIn, user, bps, fetchFn) {
 }
 
 // Velora (ParaSwap) public Market API, GET /swap. Partner fee (0.1%) is taken from the output and paid to the SwapBase wallet.
-async function quoteVelora(ethIn, amountIn, user, bps, fetchFn) {
-  const src = ethIn ? NATIVE_VELORA : USDC, dst = ethIn ? USDC : NATIVE_VELORA;
+async function quoteVelora(tin, tout, amountIn, user, bps, fetchFn) {
+  const src = tin.native ? NATIVE_VELORA : tin.addr, dst = tout.native ? NATIVE_VELORA : tout.addr;
   const baseUrl = "https://api.velora.xyz/swap?srcToken=" + src + "&destToken=" + dst + "&amount=" + amountIn +
-    "&srcDecimals=" + (ethIn ? 18 : 6) + "&destDecimals=" + (ethIn ? 6 : 18) + "&side=SELL&network=8453&slippage=" + bps +
+    "&srcDecimals=" + tin.dec + "&destDecimals=" + tout.dec + "&side=SELL&network=8453&slippage=" + bps +
     "&userAddress=" + user + "&version=6.2&partner=swapbase";
   const feeQ = "&partnerAddress=" + FEE_WALLET + "&partnerFeeBps=" + FEE_BIPS;
   const attempts = [feeQ + "&isDirectFeeTransfer=true", feeQ, ""];          // last attempt: no fee, labelled as such
@@ -301,101 +499,364 @@ function pickBest(quotes) {
   for (const id of ORDER) { const q = quotes[id]; if (q && q.ok && !q.suspicious && (!best || q.out > quotes[best].out)) best = id; }
   return best;
 }
+
+// ---- cross-network bridging via LI.FI (ETH and USDC between EVM networks) ----
+const LIFI_BASE = "https://li.quest/v1";
+// LiFiDiamond address per network, from LI.FI's official deployments (github.com/lifinance/contracts). A quote is only accepted if it targets this contract.
+const DIAMONDS = {
+  1: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  10: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  14: "0x198FC70Dfe05E755C81e54bd67Bff3F729344B9b",
+  25: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  30: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  40: "0xa7cd44521903C65915648385E3FE881E49171582",
+  50: "0x055d4612Ec74aD799C6cB4dF72C0Ab8dbDBCBAfa",
+  56: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  88: "0x198FC70Dfe05E755C81e54bd67Bff3F729344B9b",
+  100: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  122: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  130: "0x864b314D4C5a0399368609581d3E8933a63b9232",
+  137: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  143: "0x026F252016A7C47CDEf1F05a3Fc9E20C92a49C37",
+  146: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  196: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  252: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  324: "0x341e94069f53234fE6DabeF707aD424830525715",
+  480: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  747: "0x026F252016A7C47CDEf1F05a3Fc9E20C92a49C37",
+  988: "0x026F252016A7C47CDEf1F05a3Fc9E20C92a49C37",
+  999: "0x0a0758d937d1059c356D4714e57F5df0239bce1A",
+  1088: "0x24ca98fB6972F5eE05f0dB00595c7f68D9FaFd68",
+  1329: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  1480: "0x198FC70Dfe05E755C81e54bd67Bff3F729344B9b",
+  1672: "0xFf70F4A1d11995621854F3692acF286d8aCd04b2",
+  1776: "0xeCeC3970Ca674278DA8D9B1c484ACaF6B20181F5",
+  1868: "0x864b314D4C5a0399368609581d3E8933a63b9232",
+  2020: "0x452Cf1B8597E6319Cd21abd847312bF17E26d8d1",
+  2741: "0x4f8C9056bb8A3616693a76922FA35d53C056E5b3",
+  2818: "0xF7aB42D00D2399f8A4Fba2F15466Be40709fe307",
+  4217: "0x2cAcAE8e22418E65dcf7651c67aEbe6288EB8243",
+  4326: "0x026F252016A7C47CDEf1F05a3Fc9E20C92a49C37",
+  4663: "0xB477751B76CF82d00a686A1232f5fCD772414Af3",
+  5000: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  5031: "0x0bc413CAe89C5b3Ba3AA87FB98dCA23425E1828f",
+  5042: "0xA4072583658Fae592A3506A42431cb6316a8d40b",
+  6900: "0x926c22Dc753E543Cf9CaB75CeEB46ecf865d006a",
+  8217: "0x1255d17c1BC2f764d087536410879F2d0D8772fD",
+  8453: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  9745: "0x026F252016A7C47CDEf1F05a3Fc9E20C92a49C37",
+  13371: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  16661: "0x213A83c67E1Fc0334eF684571ABCB820708A6536",
+  33139: "0x2dea447e7dc6cd2f10b31bF10dCB30F87E838417",
+  34443: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  42161: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  42170: "0xFf70F4A1d11995621854F3692acF286d8aCd04b2",
+  42220: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  42793: "0x977474593c982cFa8b197cAE302e6d01f789435b",
+  43111: "0x026F252016A7C47CDEf1F05a3Fc9E20C92a49C37",
+  43114: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  57073: "0x864b314D4C5a0399368609581d3E8933a63b9232",
+  59144: "0xDE1E598b81620773454588B85D6b5D4eEC32573e",
+  80094: "0xf909c4Ae16622898b885B89d7F839E0244851c66",
+  98866: "0x6f5C8Bb0C5Fe4ECeAC40EE1C238EaB6bbb29761c",
+  99901: "0x24E6dA91AA4A8FEe2447F542c92E006243bd6Dc5",
+  534352: "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+  747474: "0xC59fe32C9549e3E8B5dCcdAbC45BD287Bd5bA2bc",
+  5734951: "0x026F252016A7C47CDEf1F05a3Fc9E20C92a49C37"
+};
+const BRIDGE_COINS = { ETH: { dec: 18 }, USDC: { dec: 6 } };
+const CHAIN_PRIORITY = [8453, 1, 42161, 10, 137, 56, 43114, 59144, 324, 534352, 81457, 130, 480, 100];
+async function lifiJson(path, fetchFn) {
+  const r = await fetchFn(LIFI_BASE + path, LIFI_API_KEY ? { headers: { "x-lifi-api-key": LIFI_API_KEY } } : undefined);
+  let j; try { j = await r.json(); } catch (e) { throw new Error("LI.FI: bad response"); }
+  if (!r.ok) throw new Error((j && j.message) || "LI.FI error");
+  return j;
+}
+function normChains(j) {
+  const list = ((j && j.chains) || []).filter(c => c.chainType === "EVM" && c.mainnet && DIAMONDS[c.id]).map(c => ({
+    id: c.id, name: String(c.name || c.key || c.id), key: c.key,
+    logo: typeof c.logoURI === "string" && c.logoURI.startsWith("https://") ? c.logoURI : "", mm: c.metamask || null }));
+  list.sort((a, b) => { const pa = CHAIN_PRIORITY.indexOf(a.id), pb = CHAIN_PRIORITY.indexOf(b.id);
+    if (pa >= 0 || pb >= 0) return (pa < 0 ? 999 : pa) - (pb < 0 ? 999 : pb); return a.name.localeCompare(b.name); });
+  return list;
+}
+// every field of a bridge quote that decides where the money goes is checked before the quote is shown or sent
+function checkBridge(j, ctx) {
+  const a = j.action || {}, e = j.estimate || {}, tr = j.transactionRequest || {};
+  if (!tr.to || !tr.data) throw new Error("No route");
+  const bad = m => { throw new Error(m); };
+  if (a.fromChainId !== ctx.fromId || a.toChainId !== ctx.toId) bad("Quote does not match your request (skipped for your safety)");
+  if (String(a.fromAmount) !== String(ctx.amount)) bad("Quote does not match your request (skipped for your safety)");
+  if (!a.fromToken || !a.toToken || a.fromToken.coinKey !== ctx.coin || a.toToken.coinKey !== ctx.coin) bad("Quote does not match your request (skipped for your safety)");
+  if (String(a.toAddress || "").toLowerCase() !== ctx.user.toLowerCase()) bad("Quote does not match your request (skipped for your safety)");
+  const dia = DIAMONDS[ctx.fromId]; if (!dia) bad("Network not supported");
+  if (A(tr.to) !== A(dia)) bad("Unexpected router address (skipped for your safety)");
+  if (e.approvalAddress && A(e.approvalAddress) !== A(dia)) bad("Unexpected router address (skipped for your safety)");
+  if (tr.chainId !== undefined && Number(tr.chainId) !== ctx.fromId) bad("Quote does not match your request (skipped for your safety)");
+}
+const sumUSD = arr => (arr || []).reduce((s, x) => s + (parseFloat(x && x.amountUSD) || 0), 0);
+// ctx: { fromId, toId, coin: "ETH"|"USDC", amount (raw, string/bigint), user, bps }. Tries the SwapBase integrator fee first, then no fee.
+async function quoteBridge(ctx, fetchFn) {
+  const base = "/quote?fromChain=" + ctx.fromId + "&toChain=" + ctx.toId + "&fromToken=" + ctx.coin + "&toToken=" + ctx.coin +
+    "&fromAmount=" + ctx.amount + "&fromAddress=" + ctx.user + "&toAddress=" + ctx.user + "&slippage=" + (ctx.bps / 10000) + "&integrator=" + LIFI_INTEGRATOR;
+  const attempts = LIFI_FEE > 0 ? ["&fee=" + LIFI_FEE, ""] : [""];
+  let j, withFee = false, lastErr;
+  for (const extra of attempts) {
+    try { j = await lifiJson(base + extra, fetchFn); checkBridge(j, ctx); withFee = extra !== ""; lastErr = null; break; }
+    catch (e) { lastErr = e; if (/skipped for your safety/.test(e.message)) break; }
+  }
+  if (lastErr) throw lastErr;
+  const tr = j.transactionRequest, e = j.estimate;
+  return {
+    out: BigInt(e.toAmount), minOut: BigInt(e.toAmountMin), duration: Number(e.executionDuration) || 0,
+    tool: j.tool || e.tool || "", toolName: (j.toolDetails && j.toolDetails.name) || j.tool || "",
+    spender: A(e.approvalAddress || tr.to), fromToken: j.action.fromToken, toToken: j.action.toToken,
+    feeUSD: sumUSD(e.feeCosts), gasUSD: sumUSD(e.gasCosts), feeText: withFee ? (LIFI_FEE * 100) + "% included" : "",
+    amount: BigInt(ctx.amount), fromId: ctx.fromId, toId: ctx.toId, coin: ctx.coin,
+    tx: { to: A(tr.to), data: tr.data, value: BigInt(tr.value || "0") }
+  };
+}
 /*CORE-END*/
 
-/* ---------------- UI / wallet ---------------- */
+/* ---------------- translations (EN / PL) ---------------- */
+const I18N = {
+  en: {
+    docTitle: "SwapBase — swap tokens on Base, your choice of DEX",
+    tagline: "Multi-DEX swap on Base", connect: "Connect wallet", wrongNet: "Wrong network",
+    hero: "Swap tokens on Base", sub: "Compare five providers and pick the one you want.",
+    youPay: "You pay", youGet: "You receive (estimate)", balance: "Balance", max: "MAX",
+    choose: "Choose where to swap", refresh: "↻ Refresh", slippage: "Max slippage",
+    rate: "Rate", minRecv: "Minimum received", feeRow: "SwapBase fee (0.1%)", feeDone: "{amt} {sym} (already deducted)", feeIncl: "included in the price", feeNone: "none on this route", provider: "Provider",
+    noWallet: "No wallet found", switchBase: "Switch to Base", enterAmt: "Enter an amount", insuff: "Insufficient {sym} balance",
+    gettingQ: "Getting quotes…", noRoute: "No route available", approveBtn: "Approve {sym} on {prov}", swapBtn: "Swap on {prov}",
+    verifying: "Verifying token…", tokenBad: "Token check failed", loading: "loading…", minShort: "min {amt}", poolFee: "pool fee", tick: "tick spacing",
+    confirmApprove: "Confirm approval in wallet…", confirmSwap: "Confirm swap in wallet…", refreshingQ: "Refreshing quote…",
+    approvalSent: "Approval sent: {link}", approvedMsg: "{sym} approved for exactly {amt}. Now press Swap.",
+    swapSent: "Swap sent: {link} (waiting for confirmation…)", swapOk: "✅ Swap confirmed: {link}. You receive at least {amt} {sym}.", swapFail: "Swap failed on-chain: {link}",
+    cancelled: "Transaction cancelled.", priceMoved: "The price moved. Please review the updated quote and press Swap again.",
+    noWalletMsg: "No browser wallet found. Open this page in MetaMask, Coinbase Wallet or another wallet browser.",
+    selTok: "Select a token", search: "Search name or symbol", popular: "Popular", memes: "Memecoins", noResults: "No tokens found",
+    memeWarn: "Memecoins are very volatile and some have thin liquidity or transfer taxes. Check the minimum received and start with a small amount.",
+    contract: "Contract", onchainSym: "on-chain symbol",
+    descDirect: "Direct on-chain · {x}", descAgg: "Aggregator · best route of many",
+    note: "SwapBase takes a 0.1% fee from the amount you receive; it is already included in the estimate and shown before you confirm. Provider and network fees are separate. Swaps are executed by the selected provider's contracts on Base mainnet. Quotes can change before your transaction is mined; you always receive at least the \"Minimum received\" amount or the swap reverts. Use at your own risk and start with a small amount.",
+    credit: "Token logos: Trust Wallet assets repository. All logos belong to their respective projects.",
+    e_noPool: "No liquidity pool for this pair", e_same: "Choose two different tokens", e_connectQuote: "Connect wallet to quote",
+    e_router: "Unexpected router address (skipped for your safety)", e_noRoute: "No route", e_rpc: "RPC unavailable"
+  },
+  pl: {
+    docTitle: "SwapBase — wymiana tokenów na Base, wybierasz giełdę",
+    tagline: "Wymiana na Base przez wiele giełd", connect: "Połącz portfel", wrongNet: "Zła sieć",
+    hero: "Wymieniaj tokeny na Base", sub: "Porównaj pięciu dostawców i wybierz tego, którego chcesz.",
+    youPay: "Płacisz", youGet: "Otrzymujesz (szacunek)", balance: "Saldo", max: "MAX",
+    choose: "Wybierz, gdzie wymienić", refresh: "↻ Odśwież", slippage: "Maks. poślizg ceny",
+    rate: "Kurs", minRecv: "Minimalna kwota", feeRow: "Prowizja SwapBase (0,1%)", feeDone: "{amt} {sym} (już odliczona)", feeIncl: "wliczona w cenę", feeNone: "brak na tej trasie", provider: "Dostawca",
+    noWallet: "Nie znaleziono portfela", switchBase: "Przełącz na Base", enterAmt: "Wpisz kwotę", insuff: "Za mało {sym} na saldzie",
+    gettingQ: "Pobieram wyceny…", noRoute: "Brak dostępnej trasy", approveBtn: "Zatwierdź {sym} w {prov}", swapBtn: "Wymień przez {prov}",
+    verifying: "Sprawdzam token…", tokenBad: "Weryfikacja tokena nie powiodła się", loading: "ładowanie…", minShort: "min {amt}", poolFee: "opłata puli", tick: "rozstaw ticków",
+    confirmApprove: "Potwierdź zgodę w portfelu…", confirmSwap: "Potwierdź wymianę w portfelu…", refreshingQ: "Odświeżam wycenę…",
+    approvalSent: "Zgoda wysłana: {link}", approvedMsg: "Zatwierdzono dokładnie {amt} {sym}. Teraz naciśnij Wymień.",
+    swapSent: "Wymiana wysłana: {link} (czekam na potwierdzenie…)", swapOk: "✅ Wymiana potwierdzona: {link}. Otrzymasz co najmniej {amt} {sym}.", swapFail: "Wymiana nie powiodła się w sieci: {link}",
+    cancelled: "Transakcja anulowana.", priceMoved: "Cena się zmieniła. Sprawdź nową wycenę i naciśnij Wymień jeszcze raz.",
+    noWalletMsg: "Nie znaleziono portfela w przeglądarce. Otwórz stronę w MetaMask, Coinbase Wallet lub innej przeglądarce portfela.",
+    selTok: "Wybierz token", search: "Szukaj nazwy lub symbolu", popular: "Popularne", memes: "Memecoiny", noResults: "Nie znaleziono tokenów",
+    memeWarn: "Memecoiny są bardzo zmienne, a niektóre mają niską płynność lub podatek od transferu. Sprawdź minimalną kwotę i zacznij od małej.",
+    contract: "Kontrakt", onchainSym: "symbol w sieci",
+    descDirect: "Bezpośrednio on-chain · {x}", descAgg: "Agregator · najlepsza z wielu tras",
+    note: "SwapBase pobiera prowizję 0,1% od kwoty, którą otrzymujesz. Jest już wliczona w szacunek i widoczna przed potwierdzeniem. Opłaty dostawcy i sieci są osobne. Wymiany wykonują kontrakty wybranego dostawcy w sieci Base. Wyceny mogą się zmienić, zanim transakcja zostanie zapisana. Zawsze dostaniesz co najmniej kwotę \"Minimalna kwota\" albo wymiana zostanie cofnięta. Korzystasz na własne ryzyko, zacznij od małej kwoty.",
+    credit: "Logo tokenów: repozytorium Trust Wallet assets. Wszystkie logo należą do swoich projektów.",
+    e_noPool: "Brak puli płynności dla tej pary", e_same: "Wybierz dwa różne tokeny", e_connectQuote: "Połącz portfel, aby wycenić",
+    e_router: "Nieoczekiwany adres routera (pominięto dla bezpieczeństwa)", e_noRoute: "Brak trasy", e_rpc: "RPC niedostępne"
+  }
+};
+
+Object.assign(I18N.en, {
+  e_mismatch: "The quote did not match your request (skipped for your safety)", e_netUnsup: "Network not supported",
+  tabSwap: "Swap", tabBridge: "Bridge", heroB: "Bridge ETH & USDC between networks",
+  subB: "Move funds from one network to another in a single transaction, routed through the best bridge.",
+  bFrom: "From", bTo: "To (estimate)", selNet: "Select network", searchNet: "Search network or chain ID",
+  bBridgeBtn: "Bridge to {chain}", bSwitchBtn: "Switch wallet to {chain}", bApproveBtn: "Approve {sym} for bridging", bSwitching: "Switching network…",
+  bLoadingChains: "Loading networks…", bChainsErr: "Could not load the network list.", bRetry: "Retry", bSameNet: "Choose two different networks",
+  bTime: "Estimated time", bFees: "Fees & gas (est.)", bVia: "Route", bMin: "Minimum received", bFeeRow: "SwapBase fee (0.1%)",
+  bFeeIncl: "included in the price", bFeeNone: "none on this route", bNoRoute: "No route available for this amount",
+  bNote: "Bridging is executed by LI.FI's contracts through third-party bridges. Transfers between networks can take several minutes; the status updates here. SwapBase takes 0.1% (shown above), and the bridge and network fees are separate. Start with a small amount.",
+  bSent: "Transaction sent: {link}. Waiting for the bridge… (you can keep using the page)", bPending: "In progress… {sec}s · {link}",
+  bDone: "✅ Done! You received {amt} {sym} on {chain}. {link}", bFailed: "The bridge failed or the funds were refunded. Check the details: {link}",
+  bLate: "Still pending after a long time. Track it here: {link}", bMoved: "The price moved. Please review the updated quote and press the button again.",
+  bApproved: "{sym} approved for exactly {amt}. Now press Bridge.", bAddNet: "Your wallet could not add or switch to this network. Add it manually in the wallet and try again.",
+  min: "min", seconds: "~{n} s", minutes: "~{n} min",
+  wTitle: "Connect a wallet", wDetected: "Detected wallets", wCurrent: "connected", wNone: "No browser wallet detected. Install one (for example MetaMask, Coinbase Wallet or Rabby) or open this page inside your wallet app's browser.",
+  wSwitchAcct: "Switch account", wSwitchWallet: "Switch wallet", wDisconnect: "Disconnect", wCopy: "Copy address", wCopied: "Address copied", wExplorer: "View on BaseScan", wConnecting: "Connecting…"
+});
+Object.assign(I18N.pl, {
+  e_mismatch: "Wycena nie zgadza się z Twoim zleceniem (pominięta dla bezpieczeństwa)", e_netUnsup: "Sieć nieobsługiwana",
+  tabSwap: "Wymiana", tabBridge: "Bridge", heroB: "Przenoś ETH i USDC między sieciami",
+  subB: "Prześlij środki z jednej sieci do drugiej jedną transakcją, najlepszą trasą przez mostki.",
+  bFrom: "Z sieci", bTo: "Do sieci (szacunkowo)", selNet: "Wybierz sieć", searchNet: "Szukaj sieci lub ID łańcucha",
+  bBridgeBtn: "Przenieś do {chain}", bSwitchBtn: "Przełącz portfel na {chain}", bApproveBtn: "Zatwierdź {sym} do przeniesienia", bSwitching: "Przełączanie sieci…",
+  bLoadingChains: "Ładowanie sieci…", bChainsErr: "Nie udało się pobrać listy sieci.", bRetry: "Spróbuj ponownie", bSameNet: "Wybierz dwie różne sieci",
+  bTime: "Szacowany czas", bFees: "Opłaty i gaz (szac.)", bVia: "Trasa", bMin: "Minimalnie otrzymasz", bFeeRow: "Prowizja SwapBase (0,1%)",
+  bFeeIncl: "wliczona w cenę", bFeeNone: "brak na tej trasie", bNoRoute: "Brak trasy dla tej kwoty",
+  bNote: "Przeniesienie wykonują kontrakty LI.FI przez zewnętrzne mostki. Przelew między sieciami może potrwać kilka minut, a status aktualizuje się tutaj. SwapBase pobiera 0,1% (widoczne wyżej), opłaty mostka i sieci są osobne. Zacznij od małej kwoty.",
+  bSent: "Transakcja wysłana: {link}. Czekam na mostek… (możesz dalej korzystać ze strony)", bPending: "W toku… {sec} s · {link}",
+  bDone: "✅ Gotowe! Otrzymano {amt} {sym} w sieci {chain}. {link}", bFailed: "Mostek nie powiódł się albo środki zostały zwrócone. Sprawdź szczegóły: {link}",
+  bLate: "Nadal w toku po dłuższym czasie. Śledź tutaj: {link}", bMoved: "Cena się zmieniła. Sprawdź nową wycenę i naciśnij przycisk ponownie.",
+  bApproved: "{sym} zatwierdzone na dokładnie {amt}. Teraz naciśnij Przenieś.", bAddNet: "Portfel nie mógł dodać tej sieci ani się na nią przełączyć. Dodaj ją ręcznie w portfelu i spróbuj ponownie.",
+  min: "min", seconds: "~{n} s", minutes: "~{n} min",
+  wTitle: "Połącz portfel", wDetected: "Wykryte portfele", wCurrent: "połączony", wNone: "Nie wykryto portfela w przeglądarce. Zainstaluj jeden (np. MetaMask, Coinbase Wallet lub Rabby) albo otwórz tę stronę w przeglądarce aplikacji portfela.",
+  wSwitchAcct: "Zmień konto", wSwitchWallet: "Zmień portfel", wDisconnect: "Rozłącz", wCopy: "Kopiuj adres", wCopied: "Skopiowano adres", wExplorer: "Zobacz w BaseScan", wConnecting: "Łączenie…"
+});
+Object.assign(I18N.en, {
+  limOn: "Limit order: buy or sell at my price", limTarget: "Receive at least", limSet: "Set limit order", limImplied: "price ≈ {p}",
+  ordTitle: "Your limit orders", ordRow: "{amt} {a} → at least {tgt} {b}", ordWait: "waiting · best now {n} {sym}", ordHit: "✅ price reached · now {n} {sym}", ordCheck: "checking…",
+  ordExec: "Execute", ordCancel: "Cancel", ordReached: "Price reached: {a} → {b}",
+  ordNote: "Orders are saved in this browser and checked every 30 seconds while this page is open. When your price is reached you get an alert and confirm the swap in your wallet. They do not run while the page is closed.",
+  limSaved: "Limit order saved. Keep this page open: you will be alerted when your price is reached.", limBadAmt: "Enter an amount and the minimum you want to receive first.",
+  limLoaded: "Order loaded. Check the quote and confirm the swap below.", limNow: "now: {n} {sym}"
+});
+Object.assign(I18N.pl, {
+  limOn: "Zlecenie z limitem: kup lub sprzedaj po mojej cenie", limTarget: "Otrzymasz co najmniej", limSet: "Ustaw zlecenie", limImplied: "cena ≈ {p}",
+  ordTitle: "Twoje zlecenia z limitem", ordRow: "{amt} {a} → co najmniej {tgt} {b}", ordWait: "czeka · teraz najlepiej {n} {sym}", ordHit: "✅ cena osiągnięta · teraz {n} {sym}", ordCheck: "sprawdzam…",
+  ordExec: "Wykonaj", ordCancel: "Anuluj", ordReached: "Cena osiągnięta: {a} → {b}",
+  ordNote: "Zlecenia są zapisane w tej przeglądarce i sprawdzane co 30 sekund, gdy ta strona jest otwarta. Gdy cena zostanie osiągnięta, dostajesz alert i potwierdzasz wymianę w portfelu. Nie działają przy zamkniętej stronie.",
+  limSaved: "Zlecenie zapisane. Zostaw tę stronę otwartą: dostaniesz alert, gdy cena zostanie osiągnięta.", limBadAmt: "Najpierw wpisz kwotę i minimum, które chcesz otrzymać.",
+  limLoaded: "Zlecenie wczytane. Sprawdź wycenę i potwierdź wymianę poniżej.", limNow: "teraz: {n} {sym}"
+});
+const ERRMAP = { "No liquidity pool for this pair": "e_noPool", "Choose two different tokens": "e_same", "Connect wallet to quote": "e_connectQuote",
+  "Unexpected router address (skipped for your safety)": "e_router", "No route": "e_noRoute", "RPC unavailable": "e_rpc",
+  "Quote does not match your request (skipped for your safety)": "e_mismatch", "Network not supported": "e_netUnsup", "No available quotes": "bNoRoute" };
+let LANG = "en";
+try { LANG = localStorage.getItem("swapbase.lang") || ""; } catch (e) {}
+if (LANG !== "en" && LANG !== "pl") LANG = (navigator.language || "").toLowerCase().startsWith("pl") ? "pl" : "en";
+const t = (k, v) => { let s = (I18N[LANG][k] !== undefined ? I18N[LANG][k] : I18N.en[k]) || k; if (v) for (const x in v) s = s.split("{" + x + "}").join(v[x]); return s; };
+
+/* ---------------- state / helpers ---------------- */
 const $ = id => document.getElementById(id);
-const S = { ethIn: true, bps: 50, account: null, bp: null, signer: null, chainOk: false, quotes: {}, sel: null, amountIn: 0n,
-            balEth: 0n, balUsdc: 0n, allowance: 0n, busy: false, qid: 0, manual: false };
+const S = { tin: "ETH", tout: "USDC", bps: 50, slipTouched: false, account: null, bp: null, signer: null, chainOk: false, chainId: 0, quotes: {}, sel: null, amountIn: 0n,
+            bal: {}, allowance: 0n, busy: false, qid: 0, manual: false, tokState: {} };
+const T = id => tokById(id), TIN = () => T(S.tin), TOUT = () => T(S.tout);
 const rpcs = RPCS.map(u => new E.JsonRpcProvider(u, CHAIN_ID, { staticNetwork: E.Network.from(CHAIN_ID) }));
 async function withRpc(fn) {
   let last;
   for (const p of rpcs) { try { return await fn(p); } catch (e) { if (e && e.code === "CALL_EXCEPTION") throw e; last = e; } }
   throw last || new Error("RPC unavailable");
 }
-const eth = window.ethereum;
-const fmt = (v, dec, show) => { const s = E.formatUnits(v, dec); const [i, f = ""] = s.split("."); return (i.replace(/\B(?=(\d{3})+(?!\d))/g, ",")) + (show ? "." + f.padEnd(show, "0").slice(0, show) : ""); };
-const symIn = () => S.ethIn ? "ETH" : "USDC", symOut = () => S.ethIn ? "USDC" : "ETH";
-const decIn = () => S.ethIn ? 18 : 6, decOut = () => S.ethIn ? 6 : 18;
-const showOut = () => S.ethIn ? 4 : 6;
+const esc = x => String(x).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/* wallets: every injected wallet announces itself (EIP-6963); window.ethereum is the fallback */
+let eth = null, walletId = null, walletName = "", walletIcon = "", boundTo = null;
+const WALLETS = [];
+const safeIcon = u => (typeof u === "string" && /^data:image\/(png|svg\+xml|webp|jpeg|gif);/.test(u)) ? u : "";
+function addWallet(w) {
+  if (!w.provider || WALLETS.some(x => x.id === w.id || x.provider === w.provider)) return;
+  WALLETS.push(w); if (!$("wmodal").classList.contains("hidden")) buildWalletList();
+}
+window.addEventListener("eip6963:announceProvider", ev => {
+  const d = ev.detail || {}, i = d.info || {};
+  addWallet({ id: String(i.rdns || i.uuid || "w" + WALLETS.length), name: String(i.name || "Wallet").slice(0, 40), icon: safeIcon(i.icon), provider: d.provider });
+});
+window.dispatchEvent(new Event("eip6963:requestProvider"));
+function legacyWallet() {
+  const p = window.ethereum; if (!p || WALLETS.length) return;
+  addWallet({ id: "injected", name: p.isRabby ? "Rabby" : p.isCoinbaseWallet ? "Coinbase Wallet" : p.isMetaMask ? "MetaMask" : "Browser wallet", icon: "", provider: p });
+}
+setTimeout(legacyWallet, 500);
 const short = a => a.slice(0, 6) + "…" + a.slice(-4);
+function fmtTok(v, dec) {
+  const n = Number(E.formatUnits(v, dec)); if (n === 0) return "0";
+  const d = n >= 1000 ? 2 : n >= 1 ? 4 : n >= 0.0001 ? 6 : 8;
+  return n.toLocaleString("en-US", { maximumFractionDigits: d });
+}
+const plain = (v, dec) => { const s = E.formatUnits(v, dec); const [i, f = ""] = s.split("."); const ff = f.slice(0, 8).replace(/0+$/, ""); return ff ? i + "." + ff : i; };
+const trErr = m => { const s = String(m || ""); return ERRMAP[s] ? t(ERRMAP[s]) : s; };
+const errText = e => trErr(String((e && (e.shortMessage || e.reason || e.message)) || e).replace(/\(.*$/, "").slice(0, 180));
 function setStatus(html, cls) { $("status").innerHTML = html ? '<div class="msg ' + (cls || "") + '">' + html + '</div>' : ""; }
-const errText = e => String((e && (e.shortMessage || e.reason || e.message)) || e).replace(/\(.*$/, "").slice(0, 180);
+const tokReady = tk => tk.native || S.tokState[tk.id] === "ok";
 
 function parseAmt() {
   const v = $("amt").value.trim().replace(",", ".");
   if (!v || !/^\d*\.?\d*$/.test(v) || v === ".") return 0n;
   const [i, f = ""] = v.split(".");
-  try { return E.parseUnits(i + (f ? "." + f.slice(0, decIn()) : ""), decIn()); } catch { return 0n; }
+  try { return E.parseUnits(i + (f ? "." + f.slice(0, TIN().dec) : ""), TIN().dec); } catch { return 0n; }
 }
 
+/* ---------------- rendering ---------------- */
+function applyLang() {
+  document.documentElement.lang = LANG; document.title = t("docTitle");
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $("mSearch").placeholder = t("search"); $("cSearch").placeholder = t("searchNet"); tabTexts();
+  $("lang").dataset.l = LANG;
+  $("lang").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.l === LANG));
+}
 function renderLabels() {
-  $("symIn").textContent = symIn(); $("symOut").textContent = symOut();
-  $("icoIn").src = "icons/" + (S.ethIn ? "eth" : "usdc") + ".png";
-  $("icoOut").src = "icons/" + (S.ethIn ? "usdc" : "eth") + ".png";
-  const bIn = S.ethIn ? S.balEth : S.balUsdc, bOut = S.ethIn ? S.balUsdc : S.balEth;
-  $("balIn").textContent = S.account ? fmt(bIn, decIn(), showOut() === 4 && S.ethIn ? 5 : 2) : "–";
-  $("balOut").textContent = S.account ? fmt(bOut, decOut(), S.ethIn ? 2 : 5) : "–";
+  const a = TIN(), b = TOUT();
+  $("symIn").textContent = a.sym; $("symOut").textContent = b.sym;
+  $("icoIn").src = "icons/" + a.icon + ".png"; $("icoOut").src = "icons/" + b.icon + ".png";
+  $("balIn").textContent = S.account && S.bal[a.id] !== undefined ? fmtTok(S.bal[a.id], a.dec) : "–";
+  $("balOut").textContent = S.account && S.bal[b.id] !== undefined ? fmtTok(S.bal[b.id], b.dec) : "–";
+  const info = [a, b].filter(x => !x.native).map(x => '<a target="_blank" rel="noopener" href="' + EXPLORER + '/token/' + x.addr + '">' + x.sym + " · " + short(x.addr) + " ↗" +
+    (x.chainSym && x.chainSym.toLowerCase() !== x.sym.toLowerCase() ? " (" + t("onchainSym") + ": " + x.chainSym + ")" : "") + '</a>');
+  $("tokinfo").innerHTML = info.length ? "<span>" + t("contract") + ":</span>" + info.join("") : "";
+  const meme = a.meme || b.meme; $("memeWarn").classList.toggle("hidden", !meme); $("memeWarn").textContent = t("memeWarn");
 }
-
 function renderProvs() {
-  const html = ORDER.map(id => {
+  const out = TOUT();
+  $("provs").innerHTML = ORDER.map(id => {
     const p = PROV[id], q = S.quotes[id];
-    let right = '<span style="color:var(--muted);font-weight:600;font-size:12.5px">' + (q && q.loading ? "loading…" : "–") + '</span>', tags = "", cls = "prov", desc = p.desc;
-    if (q && q.ok && q.tier) desc += p.tierKey === "fee" ? " · pool fee " + (q.tier / 10000) + "%" : " · tick spacing " + q.tier;
+    let right = '<span style="color:var(--muted);font-weight:500;font-size:12.5px">' + (q && q.loading ? t("loading") : "–") + '</span>', tags = "", cls = "prov";
+    let desc = p.kind === "lifi" || p.kind === "velora" ? t("descAgg") : t("descDirect", { x: p.descX });
+    if (q && q.ok && q.tier) desc += p.tierKey === "fee" ? " · " + t("poolFee") + " " + (q.tier / 10000) + "%" : " · " + t("tick") + " " + q.tier;
     if (id === S.sel) cls += " sel";
     if (q && q.ok) {
-      const best = pickBest(S.quotes) === id;
-      if (best) tags += '<span class="tag best">BEST</span>';
-      if (q.suspicious) tags += '<span class="tag warn">CHECK</span>';
-      right = fmt(q.out, decOut(), showOut()) + " " + symOut() + "<small>min " + fmt(q.minOut, decOut(), showOut()) + "</small>";
+      if (pickBest(S.quotes) === id) tags += '<span class="tagc best">BEST</span>';
+      if (q.suspicious) tags += '<span class="tagc warn">CHECK</span>';
+      right = fmtTok(q.out, out.dec) + " " + out.sym + "<small>" + t("minShort", { amt: fmtTok(q.minOut, out.dec) }) + "</small>";
     } else if (q && q.err) { cls += " err"; right = q.err; }
     return '<button class="' + cls + '" data-id="' + id + '"><span class="dot"></span><span><span class="nm">' + p.name + tags + '</span><br><span class="ds">' + desc + '</span></span><span class="out">' + right + '</span></button>';
   }).join("");
-  $("provs").innerHTML = html;
   $("provs").querySelectorAll(".prov").forEach(b => b.onclick = () => { if (S.quotes[b.dataset.id] && S.quotes[b.dataset.id].ok) { S.sel = b.dataset.id; S.manual = true; renderAll(); refreshAllowance().then(renderAct); } });
 }
-
 function renderDet() {
-  const q = S.sel && S.quotes[S.sel];
+  const q = S.sel && S.quotes[S.sel], a = TIN(), b = TOUT();
   if (!q || !q.ok || S.amountIn === 0n) { $("det").innerHTML = ""; $("outAmt").value = ""; return; }
-  $("outAmt").value = fmt(q.out, decOut(), showOut()).replace(/,/g, "");
-  const inF = Number(E.formatUnits(S.amountIn, decIn())), outF = Number(E.formatUnits(q.out, decOut()));
-  const rate = S.ethIn ? outF / inF : inF / outF;
+  $("outAmt").value = plain(q.out, b.dec);
+  const inF = Number(E.formatUnits(S.amountIn, a.dec)), outF = Number(E.formatUnits(q.out, b.dec));
+  const rate = inF > 0 ? outF / inF : 0;
+  const feeCell = q.feeOut !== undefined ? t("feeDone", { amt: fmtTok(q.feeOut, b.dec), sym: b.sym }) : q.feeText ? t("feeIncl") : t("feeNone");
   $("det").innerHTML =
-    "<div><span>Rate</span><span>1 ETH ≈ " + rate.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " USDC</span></div>" +
-    "<div><span>Minimum received</span><span>" + fmt(q.minOut, decOut(), showOut()) + " " + symOut() + "</span></div>" +
-    "<div><span>SwapBase fee (0.1%)</span><span>" + (q.feeOut !== undefined ? fmt(q.feeOut, decOut(), showOut()) + " " + symOut() + " (already deducted)" : q.feeText ? "included in the price" : "none on this route") + "</span></div>" +
-    "<div><span>Provider</span><span>" + PROV[S.sel].name + (q.via ? " · " + q.via : "") + "</span></div>";
+    "<div><span>" + t("rate") + "</span><span>1 " + a.sym + " ≈ " + rate.toLocaleString("en-US", { maximumSignificantDigits: 6 }) + " " + b.sym + "</span></div>" +
+    "<div><span>" + t("minRecv") + "</span><span>" + fmtTok(q.minOut, b.dec) + " " + b.sym + "</span></div>" +
+    "<div><span>" + t("feeRow") + "</span><span>" + feeCell + "</span></div>" +
+    "<div><span>" + t("provider") + "</span><span>" + PROV[S.sel].name + (q.via ? " · " + q.via : "") + "</span></div>";
 }
-
-const validQ = q => !!(q && q.ok && q.amountIn === S.amountIn && q.ethIn === S.ethIn && q.bps === S.bps);
-function needApprove() {
-  const q = S.sel && S.quotes[S.sel];
-  return !S.ethIn && validQ(q) && S.allowance < S.amountIn;
-}
+const validQ = q => !!(q && q.ok && q.amountIn === S.amountIn && q.tin === S.tin && q.tout === S.tout && q.bps === S.bps);
+function needApprove() { const q = S.sel && S.quotes[S.sel]; return !TIN().native && validQ(q) && S.allowance < S.amountIn; }
 function renderAct() {
   const b = $("act"); b.disabled = true; b.textContent = "";
-  const set = (t, en) => { b.innerHTML = t; b.disabled = !en; };
+  const set = (html, en) => { b.innerHTML = html; b.disabled = !en; };
   if (S.busy) return;
-  if (!eth) return set("No wallet found", false);
-  if (!S.account) return set("Connect wallet", true);
-  if (!S.chainOk) return set("Switch to Base", true);
-  if (S.amountIn === 0n) return set("Enter an amount", false);
-  const bal = S.ethIn ? S.balEth : S.balUsdc;
-  if (S.amountIn > bal) return set("Insufficient " + symIn() + " balance", false);
+  const a = TIN(), o = TOUT();
+  if (!S.account) return set(t("connect"), true);
+  if (!S.chainOk) return set(t("switchBase"), true);
+  if (S.amountIn === 0n) return set(t("enterAmt"), false);
+  if (S.tokState[a.id] === "bad" || S.tokState[o.id] === "bad") return set(t("tokenBad"), false);
+  if (!tokReady(a) || !tokReady(o)) return set('<span class="spin"></span>' + t("verifying"), false);
+  const bal = S.bal[a.id];
+  if (bal !== undefined && S.amountIn > bal) return set(t("insuff", { sym: a.sym }), false);
   const q = S.sel && S.quotes[S.sel];
-  if (!validQ(q)) return set(Object.values(S.quotes).some(x => x.loading) || (q && q.ok) ? '<span class="spin"></span>Getting quotes…' : "No route available", false);
-  if (needApprove()) return set("Approve USDC on " + PROV[S.sel].name, true);
-  set("Swap on " + PROV[S.sel].name, true);
+  if (!validQ(q)) return set(Object.values(S.quotes).some(x => x.loading) || (q && q.ok) ? '<span class="spin"></span>' + t("gettingQ") : t("noRoute"), false);
+  if (needApprove()) return set(t("approveBtn", { sym: a.sym, prov: PROV[S.sel].name }), true);
+  set(t("swapBtn", { prov: PROV[S.sel].name }), true);
 }
-function renderAll() { renderLabels(); renderProvs(); renderDet(); renderAct(); $("connectTop").textContent = S.account ? short(S.account) : "Connect wallet"; $("netChip").textContent = S.account && !S.chainOk ? "Wrong network" : "Base"; }
+function renderAll() {
+  renderLim();
+  renderLabels(); renderProvs(); renderDet(); renderAct();
+  renderWalletBtn();
+}
 
-/* ---- floating token icons in the background (real logos, 1:1) ---- */
+/* ---------------- floating token logos in the background ---------------- */
 (function bgIcons() {
-  const MEMES = ["brett", "degen", "toshi", "mfer", "keycat", "higher", "mog", "spx", "pepe", "doginme", "miggles", "benji"];
-  const OTHERS = ["aero", "virtual", "cbeth", "morpho", "cake", "well", "dai", "clanker", "weth", "usdt"];
-  const list = []; for (let i = 0; i < 2; i++) list.push(...MEMES); list.push(...OTHERS);   // memecoins appear most often
+  const MEMES = TOKENS.filter(x => x.meme).map(x => x.icon), OTHERS = TOKENS.filter(x => !x.meme && !x.native).map(x => x.icon).concat(["weth"]);
+  const list = []; for (let i = 0; i < 2; i++) list.push(...MEMES); list.push(...OTHERS);
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   list.sort(() => rnd() - 0.5);
   const cols = 8, rows = Math.ceil(list.length / cols), bg = $("bg");
@@ -411,81 +872,172 @@ function renderAll() { renderLabels(); renderProvs(); renderDet(); renderAct(); 
   });
 })();
 
-/* ---- quoting ---- */
+/* ---------------- quoting ---------------- */
 let timer = null;
 function scheduleQuote(delay, keep) { clearTimeout(timer); timer = setTimeout(() => getQuotes(keep), delay === undefined ? 450 : delay); }
+function resetQuotes() { S.qid++; S.quotes = {}; S.sel = null; S.manual = false; }
 async function getQuotes(keep) {
   const my = ++S.qid;
   S.amountIn = parseAmt();
-  if (S.amountIn === 0n) { S.quotes = {}; S.sel = null; S.manual = false; renderAll(); return; }
+  const a = TIN(), o = TOUT();
+  if (S.amountIn === 0n || !tokReady(a) || !tokReady(o)) { S.quotes = {}; S.sel = null; S.manual = false; renderAll(); return; }
   if (!keep) { S.quotes = {}; ORDER.forEach(id => S.quotes[id] = { loading: true }); }
   renderAll();
-  const user = S.account, amountIn = S.amountIn, ethIn = S.ethIn, bps = S.bps;
-  const done = (id, q) => { if (my !== S.qid) return; q.amountIn = amountIn; q.ethIn = ethIn; q.bps = bps; S.quotes[id] = q; flagOutliers(S.quotes); const stay = S.manual && S.sel && S.quotes[S.sel] && S.quotes[S.sel].ok && !S.quotes[S.sel].suspicious; if (!stay) S.sel = pickBest(S.quotes); renderAll(); refreshAllowance().then(renderAct); };
+  const user = S.account, amountIn = S.amountIn, bps = S.bps, tinId = S.tin, toutId = S.tout;
+  const done = (id, q) => {
+    if (my !== S.qid) return;
+    q.amountIn = amountIn; q.tin = tinId; q.tout = toutId; q.bps = bps; S.quotes[id] = q; flagOutliers(S.quotes);
+    const stay = S.manual && S.sel && S.quotes[S.sel] && S.quotes[S.sel].ok && !S.quotes[S.sel].suspicious;
+    if (!stay) S.sel = pickBest(S.quotes);
+    renderAll(); refreshAllowance().then(renderAct);
+  };
   const dl = Math.floor(Date.now() / 1000) + 1200;
   ["uniswap", "pancake", "aerodrome"].forEach(id => {
-    withRpc(rpc => quoteDex(id, ethIn, amountIn, rpc)).then(b => {
+    withRpc(rpc => quoteDex(id, a, o, amountIn, rpc)).then(b => {
       const grossMin = minOutOf(b.out, bps);
       done(id, { ok: true, out: netOf(b.out), minOut: netOf(grossMin), feeOut: b.out * BigInt(FEE_BIPS) / 10000n, tier: b.tier, via: "",
-                 build: u => buildDex(id, ethIn, amountIn, grossMin, b.tier, u, BigInt(dl)) });
+                 build: u => buildDex(id, a, o, amountIn, grossMin, b.tier, u, BigInt(dl)) });
     }).catch(e => done(id, { err: errText(e) }));
   });
   if (!user) {
-    ["jumper", "velora"].forEach(id => done(id, { err: "Connect wallet to quote" }));
+    ["jumper", "velora"].forEach(id => done(id, { err: t("e_connectQuote") }));
   } else {
-    quoteLifi(ethIn, amountIn, user, bps, fetch).then(q => done("jumper", { ok: true, ...q })).catch(e => done("jumper", { err: errText(e) }));
-    quoteVelora(ethIn, amountIn, user, bps, fetch).then(q => done("velora", { ok: true, ...q })).catch(e => done("velora", { err: errText(e) }));
+    quoteLifi(a, o, amountIn, user, bps, fetch).then(q => done("jumper", { ok: true, ...q })).catch(e => done("jumper", { err: errText(e) }));
+    quoteVelora(a, o, amountIn, user, bps, fetch).then(q => done("velora", { ok: true, ...q })).catch(e => done("velora", { err: errText(e) }));
   }
 }
 
-async function refreshBalances() {
-  if (!S.account) { S.balEth = S.balUsdc = 0n; return; }
+const META = new E.Interface(["function decimals() view returns (uint8)", "function symbol() view returns (string)"]);
+async function verifyToken(tk) {
+  if (tk.native || S.tokState[tk.id] === "ok" || S.tokState[tk.id] === "pending") return;
+  S.tokState[tk.id] = "pending"; renderAct();
   try {
-    const [b, u] = await withRpc(async rpc => [await rpc.getBalance(S.account), await new E.Contract(USDC, ERC20, rpc).balanceOf(S.account)]);
-    S.balEth = b; S.balUsdc = u;
-  } catch (e) { /* keep old values */ }
+    const [d, sym] = await withRpc(async rpc => { const c = new E.Contract(tk.addr, META, rpc); return [await c.decimals(), await c.symbol().catch(() => "")]; });
+    tk.dec = Number(d); tk.chainSym = String(sym || ""); S.tokState[tk.id] = "ok";
+  } catch (e) { S.tokState[tk.id] = "bad"; }
+  renderAll();
+  if ($("amt").value) scheduleQuote(0);
+}
+async function refreshBalances() {
+  if (!S.account) { S.bal = {}; return; }
+  for (const tk of [TIN(), TOUT()]) {
+    try {
+      S.bal[tk.id] = tk.native ? await withRpc(rpc => rpc.getBalance(S.account))
+                               : await withRpc(rpc => new E.Contract(tk.addr, ERC20, rpc).balanceOf(S.account));
+    } catch (e) { /* keep old value */ }
+  }
 }
 async function refreshAllowance() {
   S.allowance = 0n;
-  const q = S.sel && S.quotes[S.sel];
-  if (!S.account || S.ethIn || !q || !q.ok) return;
+  const q = S.sel && S.quotes[S.sel], a = TIN();
+  if (!S.account || a.native || !q || !q.ok) return;
   const spender = q.spender || PROV[S.sel].router;
-  try { S.allowance = await withRpc(rpc => new E.Contract(USDC, ERC20, rpc).allowance(S.account, spender)); } catch (e) {}
+  try { S.allowance = await withRpc(rpc => new E.Contract(a.addr, ERC20, rpc).allowance(S.account, spender)); } catch (e) {}
 }
 
-/* ---- wallet ---- */
-async function ensureBase() {
-  const id = parseInt(await eth.request({ method: "eth_chainId" }), 16);
-  if (id === CHAIN_ID) return true;
-  try { await eth.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x2105" }] }); }
-  catch (e) {
-    if (e && (e.code === 4902 || /Unrecognized chain/i.test(e.message || ""))) {
-      await eth.request({ method: "wallet_addEthereumChain", params: [{ chainId: "0x2105", chainName: "Base", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: [RPCS[0]], blockExplorerUrls: [EXPLORER] }] });
-    } else throw e;
+/* ---------------- wallet ---------------- */
+async function switchChain(id, addParams) {
+  const cur = parseInt(await eth.request({ method: "eth_chainId" }), 16);
+  if (cur !== id) {
+    try { await eth.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x" + id.toString(16) }] }); }
+    catch (e) {
+      if (e && (e.code === 4902 || /Unrecognized chain|not been added|Unknown chain/i.test(e.message || "")) && addParams) await eth.request({ method: "wallet_addEthereumChain", params: [addParams] });
+      else throw e;
+    }
   }
-  return parseInt(await eth.request({ method: "eth_chainId" }), 16) === CHAIN_ID;
+  S.chainId = parseInt(await eth.request({ method: "eth_chainId" }), 16); S.chainOk = S.chainId === CHAIN_ID;
+  return S.chainId === id;
 }
-async function connect() {
-  if (!eth) { setStatus("No browser wallet found. Open this page in MetaMask, Coinbase Wallet or another wallet browser.", "bad"); return; }
+const ensureBase = () => switchChain(CHAIN_ID, { chainId: "0x2105", chainName: "Base", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: [RPCS[0]], blockExplorerUrls: [EXPLORER] });
+
+function onAccounts(a) {
+  S.account = a && a[0] ? E.getAddress(a[0]) : null; S.signer = null; S.bal = {}; resetQuotes();
+  (S.account && S.bp ? S.bp.getSigner().then(x => { S.signer = x; }) : Promise.resolve()).then(refreshBalances).then(() => { renderAll(); scheduleQuote(0); onWalletStateChanged(true); });
+}
+function onChain(id) { S.chainId = parseInt(id, 16); S.chainOk = S.chainId === CHAIN_ID; renderAll(); onWalletStateChanged(false); }
+function unbind() { if (boundTo && boundTo.removeListener) { try { boundTo.removeListener("accountsChanged", onAccounts); boundTo.removeListener("chainChanged", onChain); } catch (e) {} } boundTo = null; }
+function bind(p) { unbind(); if (p && p.on) { p.on("accountsChanged", onAccounts); p.on("chainChanged", onChain); boundTo = p; } }
+
+function renderWalletBtn() {
+  const b = $("connectTop");
+  if (!S.account) { b.textContent = t("connect"); return; }
+  b.innerHTML = (walletIcon ? '<img class="wico" src="' + walletIcon + '" alt="">' : '<span class="wdot"></span>') + "<span>" + short(S.account) + '</span><span class="chev">▼</span>';
+}
+function openWalletModal() { legacyWallet(); buildWalletList(); $("wmodal").classList.remove("hidden"); }
+function closeWalletModal() { $("wmodal").classList.add("hidden"); }
+function buildWalletList() {
+  const L = $("wList");
+  if (!WALLETS.length) {
+    L.innerHTML = '<p class="wnone">' + esc(t("wNone")) + '</p><div class="wlinks"><a target="_blank" rel="noopener" href="https://metamask.io/download/">MetaMask</a>' +
+      '<a target="_blank" rel="noopener" href="https://www.coinbase.com/wallet">Coinbase Wallet</a><a target="_blank" rel="noopener" href="https://rabby.io/">Rabby</a></div>';
+    return;
+  }
+  L.innerHTML = "<h4>" + esc(t("wDetected")) + "</h4>" + WALLETS.map((w, i) => '<button class="trow' + (S.account && w.id === walletId ? " cur" : "") + '" data-i="' + i + '">' +
+    (w.icon ? '<img class="wicoL" src="' + w.icon + '" alt="">' : '<span class="wdotL"></span>') + '<span><span class="s">' + esc(w.name) + "</span>" +
+    (S.account && w.id === walletId ? '<br><span class="n">' + esc(t("wCurrent")) + " · " + short(S.account) + "</span>" : "") + "</span></button>").join("");
+  L.querySelectorAll("[data-i]").forEach(b => b.onclick = () => connectWith(WALLETS[+b.dataset.i]));
+}
+function connect() { legacyWallet(); if (WALLETS.length === 1 && !S.account) return connectWith(WALLETS[0]); openWalletModal(); }
+async function connectWith(w) {
+  closeWalletModal();
+  const prev = { eth, walletId, walletName, walletIcon, account: S.account, bp: S.bp, signer: S.signer, chainId: S.chainId, chainOk: S.chainOk };
   try {
-    const accs = await eth.request({ method: "eth_requestAccounts" });
-    S.account = E.getAddress(accs[0]);
-    S.chainOk = await ensureBase();
-    S.bp = new E.BrowserProvider(eth, "any"); S.signer = await S.bp.getSigner();
-    setStatus("");
-  } catch (e) { setStatus(errText(e), "bad"); }
-  await refreshBalances(); renderAll(); scheduleQuote(0);
+    const accs = await w.provider.request({ method: "eth_requestAccounts" });
+    eth = w.provider; walletId = w.id; walletName = w.name; walletIcon = w.icon;
+    S.account = E.getAddress(accs[0]); S.bp = new E.BrowserProvider(eth, "any");
+    S.chainId = parseInt(await eth.request({ method: "eth_chainId" }), 16); S.chainOk = S.chainId === CHAIN_ID;
+    if (B.tab === "swap" && !S.chainOk) { try { await ensureBase(); } catch (e) { /* the button offers "Switch to Base" */ } }
+    S.signer = await S.bp.getSigner(); bind(eth);
+    try { localStorage.setItem("swapbase.wallet", w.id); localStorage.removeItem("swapbase.off"); } catch (e) {}
+    S.bal = {}; resetQuotes(); setStatus("");
+  } catch (e) {
+    ({ eth, walletId, walletName, walletIcon } = prev); S.account = prev.account; S.bp = prev.bp; S.signer = prev.signer; S.chainId = prev.chainId; S.chainOk = prev.chainOk;
+    setStatus(errText(e), "bad");
+  }
+  await refreshBalances(); renderAll(); scheduleQuote(0); onWalletStateChanged(true);
 }
-if (eth) {
-  eth.on && eth.on("accountsChanged", a => { S.account = a[0] ? E.getAddress(a[0]) : null; S.signer = null; S.quotes = {}; S.sel = null; S.manual = false; S.qid++; (S.account && S.bp ? S.bp.getSigner().then(s => { S.signer = s; }) : Promise.resolve()).then(refreshBalances).then(() => { renderAll(); scheduleQuote(0); }); });
-  eth.on && eth.on("chainChanged", async id => { S.chainOk = parseInt(id, 16) === CHAIN_ID; renderAll(); });
+async function switchAccount() {
+  closeMenu();
+  try { await eth.request({ method: "wallet_requestPermissions", params: [{ eth_accounts: {} }] }); onAccounts(await eth.request({ method: "eth_accounts" })); }
+  catch (e) { setStatus(errText(e), "bad"); }
+}
+async function disconnect() {
+  closeMenu();
+  try { if (eth && eth.request) await eth.request({ method: "wallet_revokePermissions", params: [{ eth_accounts: {} }] }); } catch (e) {}
+  unbind(); eth = null; walletId = null; walletName = ""; walletIcon = ""; S.account = null; S.signer = null; S.bp = null; S.bal = {}; S.chainOk = false; S.chainId = 0;
+  try { localStorage.setItem("swapbase.off", "1"); localStorage.removeItem("swapbase.wallet"); } catch (e) {}
+  resetQuotes(); setStatus(""); renderAll(); scheduleQuote(0); onWalletStateChanged(true);
+}
+function closeMenu() { $("acctMenu").classList.add("hidden"); }
+function toggleMenu() {
+  const m = $("acctMenu"); if (!m.classList.contains("hidden")) return closeMenu();
+  m.innerHTML = '<div class="mh">' + (walletIcon ? '<img class="wico" src="' + walletIcon + '" alt="">' : '<span class="wdot"></span>') + "<div><b>" + esc(walletName || "Wallet") + "</b><span>" + short(S.account) + "</span></div></div>" +
+    '<button id="mCopy">' + esc(t("wCopy")) + '</button><button id="mAcct">' + esc(t("wSwitchAcct")) + '</button><button id="mWallet">' + esc(t("wSwitchWallet")) + "</button>" +
+    '<a target="_blank" rel="noopener" href="' + EXPLORER + "/address/" + S.account + '">' + esc(t("wExplorer")) + ' ↗</a><button id="mOff" class="danger">' + esc(t("wDisconnect")) + "</button>";
+  $("mCopy").onclick = () => { try { navigator.clipboard.writeText(S.account); } catch (e) {} $("mCopy").textContent = t("wCopied"); setTimeout(closeMenu, 900); };
+  $("mAcct").onclick = switchAccount; $("mWallet").onclick = () => { closeMenu(); openWalletModal(); }; $("mOff").onclick = disconnect;
+  const r = $("connectTop").getBoundingClientRect(); m.style.top = (r.bottom + 8) + "px"; m.style.right = Math.max(8, innerWidth - r.right) + "px"; m.classList.remove("hidden");
+}
+async function autoConnect() {
+  let id = null, off = false; try { id = localStorage.getItem("swapbase.wallet"); off = !!localStorage.getItem("swapbase.off"); } catch (e) {}
+  if (off) return;
+  await new Promise(r => setTimeout(r, 700)); legacyWallet();
+  const w = WALLETS.find(x => x.id === id) || (WALLETS.length === 1 ? WALLETS[0] : null); if (!w || S.account) return;
+  try {
+    const acc = await w.provider.request({ method: "eth_accounts" });
+    if (acc && acc[0]) {
+      eth = w.provider; walletId = w.id; walletName = w.name; walletIcon = w.icon; S.account = E.getAddress(acc[0]); S.bp = new E.BrowserProvider(eth, "any");
+      S.chainId = parseInt(await eth.request({ method: "eth_chainId" }), 16); S.chainOk = S.chainId === CHAIN_ID; S.signer = await S.bp.getSigner(); bind(eth);
+      await refreshBalances(); renderAll(); scheduleQuote(0); onWalletStateChanged(true);
+    }
+  } catch (e) {}
 }
 
-/* ---- sending ---- */
+/* ---------------- sending ---------------- */
 // sends tx with the Builder Code suffix; if the tagged version cannot be estimated, falls back to the plain one
-async function sendTx(tx) {
+async function sendTx(tx, tag = true) {
   let data = tx.data, gas;
-  const tagged = withBuilderCode(tx.data);
+  const tagged = tag ? withBuilderCode(tx.data) : tx.data;
   try { gas = await S.bp.estimateGas({ from: S.account, to: tx.to, data: tagged, value: tx.value }); data = tagged; }
   catch (e1) { gas = await S.bp.estimateGas({ from: S.account, to: tx.to, data: tx.data, value: tx.value }); }
   return S.signer.sendTransaction({ to: tx.to, data, value: tx.value, gasLimit: gas * 125n / 100n });
@@ -496,64 +1048,376 @@ async function onAct() {
   if (!S.account) return connect();
   if (!S.chainOk) { try { S.chainOk = await ensureBase(); } catch (e) { setStatus(errText(e), "bad"); } renderAll(); return; }
   const q = S.sel && S.quotes[S.sel]; if (!validQ(q)) return;
+  const a = TIN(), o = TOUT();
   S.busy = true; $("act").disabled = true;
   try {
     if (needApprove()) {
-      $("act").innerHTML = '<span class="spin"></span>Confirm approval in wallet…';
+      $("act").innerHTML = '<span class="spin"></span>' + t("confirmApprove");
       const spender = q.spender || PROV[S.sel].router;
-      const tx = await sendTx({ to: USDC, data: ERC20.encodeFunctionData("approve", [spender, S.amountIn]), value: 0n });
-      setStatus('<span class="spin"></span>Approval sent: ' + link(tx.hash));
+      const tx = await sendTx({ to: a.addr, data: ERC20.encodeFunctionData("approve", [spender, S.amountIn]), value: 0n });
+      setStatus('<span class="spin"></span>' + t("approvalSent", { link: link(tx.hash) }));
       await tx.wait(); await refreshAllowance();
-      setStatus("USDC approved for exactly " + fmt(S.amountIn, 6, 2) + " USDC. Now press Swap.", "ok");
+      setStatus(t("approvedMsg", { sym: a.sym, amt: fmtTok(S.amountIn, a.dec) }), "ok");
       return;
     }
     let tx = q.tx, minOut = q.minOut;
     if (PROV[S.sel].kind === "lifi" || PROV[S.sel].kind === "velora") {       // fresh calldata right before sending
-      $("act").innerHTML = '<span class="spin"></span>Refreshing quote…';
+      $("act").innerHTML = '<span class="spin"></span>' + t("refreshingQ");
       const f = PROV[S.sel].kind === "lifi" ? quoteLifi : quoteVelora;
-      const fresh = await f(S.ethIn, S.amountIn, S.account, S.bps, fetch);
+      const fresh = await f(a, o, S.amountIn, S.account, S.bps, fetch);
       if (fresh.minOut * 1000n < q.minOut * 995n) {
-        S.quotes[S.sel] = { ok: true, ...fresh }; renderAll();
-        throw new Error("The price moved. Please review the updated quote and press Swap again.");
+        S.quotes[S.sel] = { ok: true, ...fresh, amountIn: S.amountIn, tin: S.tin, tout: S.tout, bps: S.bps }; renderAll();
+        throw new Error(t("priceMoved"));
       }
       tx = fresh.tx; minOut = fresh.minOut;
     } else {
       tx = q.build(S.account);                                                 // deadline = 20 min after the quote
     }
-    $("act").innerHTML = '<span class="spin"></span>Confirm swap in wallet…';
+    $("act").innerHTML = '<span class="spin"></span>' + t("confirmSwap");
     const sent = await sendTx(tx);
-    setStatus('<span class="spin"></span>Swap sent: ' + link(sent.hash) + " (waiting for confirmation…)");
+    setStatus('<span class="spin"></span>' + t("swapSent", { link: link(sent.hash) }));
     const rc = await sent.wait();
-    if (rc && rc.status === 1) setStatus("✅ Swap confirmed: " + link(sent.hash) + ". You receive at least " + fmt(minOut, decOut(), showOut()) + " " + symOut() + ".", "ok");
-    else setStatus("Swap failed on-chain: " + link(sent.hash), "bad");
+    if (rc && rc.status === 1) setStatus(t("swapOk", { link: link(sent.hash), amt: fmtTok(minOut, o.dec), sym: o.sym }), "ok");
+    else setStatus(t("swapFail", { link: link(sent.hash) }), "bad");
     await refreshBalances();
   } catch (e) {
-    setStatus(/user rejected|ACTION_REJECTED|denied/i.test(String(e && (e.code || e.message))) ? "Transaction cancelled." : errText(e), "bad");
+    setStatus(/user rejected|ACTION_REJECTED|denied/i.test(String(e && (e.code || e.message))) ? t("cancelled") : errText(e), "bad");
   } finally {
     S.busy = false; await refreshBalances(); await refreshAllowance(); renderAll();
   }
 }
 
-/* ---- events ---- */
-$("act").onclick = onAct; $("connectTop").onclick = connect;
-$("amt").oninput = () => { S.amountIn = parseAmt(); S.qid++; S.quotes = {}; S.sel = null; S.manual = false; renderAll(); scheduleQuote(); };
-$("flip").onclick = () => { S.ethIn = !S.ethIn; $("amt").value = ""; S.quotes = {}; S.sel = null; S.manual = false; S.amountIn = 0n; setStatus(""); renderAll(); };
+/* ---------------- token picker ---------------- */
+let pickSide = "in";
+function autoSlip() {
+  if (S.slipTouched) return;
+  S.bps = (TIN().meme || TOUT().meme) ? 200 : 50;
+  $("slip").querySelectorAll("button").forEach(x => x.classList.toggle("on", Number(x.dataset.b) === S.bps));
+}
+function buildList() {
+  const q = $("mSearch").value.trim().toLowerCase(), cur = pickSide === "in" ? S.tin : S.tout;
+  const match = x => !q || x.sym.toLowerCase().includes(q) || x.name.toLowerCase().includes(q) || x.id.toLowerCase().includes(q);
+  const row = x => '<button class="trow' + (x.id === cur ? " cur" : "") + '" data-id="' + x.id + '"><img class="ico" src="icons/' + x.icon + '.png" alt=""><span><span class="s">' + x.sym +
+    (x.meme ? ' <span class="tagc meme">MEME</span>' : "") + '</span><br><span class="n">' + x.name + '</span></span></button>';
+  const pop = TOKENS.filter(x => !x.meme && match(x)), mem = TOKENS.filter(x => x.meme && match(x));
+  $("mList").innerHTML = (pop.length ? "<h4>" + t("popular") + "</h4>" + pop.map(row).join("") : "") + (mem.length ? "<h4>" + t("memes") + "</h4>" + mem.map(row).join("") : "") +
+    (!pop.length && !mem.length ? '<h4>' + t("noResults") + "</h4>" : "");
+  $("mList").querySelectorAll(".trow").forEach(b => b.onclick = () => { pickToken(pickSide, b.dataset.id); closeModal(); });
+}
+function openModal(side) { pickSide = side; $("mSearch").value = ""; buildList(); $("modal").classList.remove("hidden"); setTimeout(() => $("mSearch").focus(), 30); }
+function closeModal() { $("modal").classList.add("hidden"); }
+function pickToken(side, id) {
+  if (side === "in") { if (id === S.tout) { S.tout = S.tin; } if (id !== S.tin) $("amt").value = ""; S.tin = id; }
+  else { if (id === S.tin) { S.tin = S.tout; $("amt").value = ""; } S.tout = id; }
+  autoSlip(); resetQuotes(); S.amountIn = parseAmt(); setStatus("");
+  renderAll(); verifyToken(TIN()); verifyToken(TOUT());
+  refreshBalances().then(() => { renderAll(); scheduleQuote(0); });
+}
+
+/* ---------------- events ---------------- */
+$("act").onclick = onAct; $("connectTop").onclick = () => S.account ? toggleMenu() : connect();
+$("tokIn").onclick = () => openModal("in"); $("tokOut").onclick = () => openModal("out");
+$("mClose").onclick = closeModal; $("modal").onclick = e => { if (e.target === $("modal")) closeModal(); };
+$("mSearch").oninput = buildList;
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+$("amt").oninput = () => { S.amountIn = parseAmt(); $("limOut").value = ""; delete $("limOut").dataset.touched; resetQuotes(); renderAll(); scheduleQuote(); };
+$("flip").onclick = () => { const x = S.tin; S.tin = S.tout; S.tout = x; $("amt").value = ""; resetQuotes(); S.amountIn = 0n; setStatus(""); autoSlip(); renderAll(); refreshBalances().then(renderAll); };
 $("refresh").onclick = () => scheduleQuote(0, true);
 $("maxBtn").onclick = () => {
-  if (!S.account) return;
-  let v = S.ethIn ? S.balEth - E.parseEther("0.0003") : S.balUsdc;   // keep a little ETH for gas
+  if (!S.account) return; const a = TIN(); let v = S.bal[a.id];
+  if (v === undefined) return;
+  if (a.native) v = v - E.parseEther("0.0003");                              // keep a little ETH for gas
   if (v < 0n) v = 0n;
-  $("amt").value = E.formatUnits(v, decIn()); S.amountIn = v; S.qid++; S.quotes = {}; S.sel = null; S.manual = false; renderAll(); scheduleQuote(0);
+  $("amt").value = E.formatUnits(v, a.dec); S.amountIn = v; resetQuotes(); renderAll(); scheduleQuote(0);
 };
 $("slip").querySelectorAll("button").forEach(b => b.onclick = () => {
-  S.bps = Number(b.dataset.b); $("slip").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); S.qid++; S.quotes = {}; S.sel = null; S.manual = false; renderAll(); scheduleQuote(0);
+  S.bps = Number(b.dataset.b); S.slipTouched = true; $("slip").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); resetQuotes(); renderAll(); scheduleQuote(0);
+});
+$("lang").querySelectorAll("button").forEach(b => b.onclick = () => {
+  LANG = b.dataset.l; try { localStorage.setItem("swapbase.lang", LANG); } catch (e) {}
+  applyLang(); renderAll(); renderBridge(); renderWalletBtn(); if (!$("modal").classList.contains("hidden")) buildList(); if (!$("wmodal").classList.contains("hidden")) buildWalletList(); if (!$("cmodal").classList.contains("hidden")) buildChainList();
+  Object.keys(S.quotes).forEach(id => { const q = S.quotes[id]; if (q && q.err && Object.values(ERRMAP).length) { /* provider errors keep their text */ } });
+  if ($("amt").value) scheduleQuote(0);
 });
 setInterval(() => { if (!document.hidden && S.amountIn > 0n && !S.busy) scheduleQuote(0, true); }, 25000);
 
+
+/* ---------------- bridge ---------------- */
+const BPLACE = "0x000000000000000000000000000000000000dEaD";
+const B = { tab: "swap", chains: null, chainsErr: false, loadingChains: false, fromId: 8453, toId: 42161, coin: "ETH", amount: 0n, quote: null, qid: 0, loadingQ: false,
+            busy: false, tok: {}, srcTok: null, bal: null, allow: null, qerr: "", timer: null, pick: "from" };
+const chainOf = id => (B.chains || []).find(c => c.id === id);
+const cFrom = () => chainOf(B.fromId), cTo = () => chainOf(B.toId);
+const bDec = () => (B.srcTok && B.srcTok.decimals) || BRIDGE_COINS[B.coin].dec;
+const bUser = () => S.account || BPLACE;
+const validBQ = q => !!(q && q.amount === B.amount && q.fromId === B.fromId && q.toId === B.toId && q.coin === B.coin && String(q.user).toLowerCase() === bUser().toLowerCase());
+function tabTexts() { $("hero").textContent = t(B.tab === "bridge" ? "heroB" : "hero"); $("subt").textContent = t(B.tab === "bridge" ? "subB" : "sub"); }
+function setTab(tab) {
+  B.tab = tab; $("tabs").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.t === tab));
+  $("swapPane").classList.toggle("hidden", tab !== "swap"); $("bridgePane").classList.toggle("hidden", tab !== "bridge");
+  $("swapNote").classList.toggle("hidden", tab !== "swap"); $("bNote").classList.toggle("hidden", tab !== "bridge"); $("tokinfo").classList.toggle("hidden", tab !== "swap");
+  tabTexts(); try { history.replaceState(null, "", tab === "bridge" ? "#bridge" : location.pathname + location.search); } catch (e) {}
+  if (tab === "bridge") ensureChains().then(() => refreshBridgeState(true));
+}
+async function ensureChains() {
+  if (B.chains || B.loadingChains) return; B.loadingChains = true; B.chainsErr = false; renderBridge();
+  try { B.chains = normChains(await lifiJson("/chains?chainTypes=EVM", fetch)); if (!B.chains.length) throw new Error("empty"); } catch (e) { B.chains = null; B.chainsErr = true; }
+  B.loadingChains = false;
+  if (B.chains) { if (!chainOf(B.fromId)) B.fromId = B.chains[0].id; if (!chainOf(B.toId) || B.toId === B.fromId) B.toId = (B.chains.find(c => c.id !== B.fromId) || B.chains[0]).id; }
+  renderBridge();
+}
+async function getBToken(chainId, coin) {
+  const k = chainId + ":" + coin; if (B.tok[k]) return B.tok[k];
+  const j = await lifiJson("/token?chain=" + chainId + "&token=" + coin, fetch);
+  if (!j || !j.address || j.coinKey !== coin || !(j.decimals >= 0)) throw new Error("No route");
+  return (B.tok[k] = j);
+}
+function parseBAmt() {
+  const v = $("bAmt").value.trim().replace(",", "."); if (!v || !/^\d*\.?\d*$/.test(v) || v === ".") return 0n;
+  const [i, f = ""] = v.split("."); try { return E.parseUnits(i + (f ? "." + f.slice(0, bDec()) : ""), bDec()); } catch { return 0n; }
+}
+function setChainBtn(pre, c) {
+  $(pre + "Name").textContent = c ? c.name : (B.chainsErr ? t("bChainsErr") : t("bLoadingChains"));
+  const img = $(pre + "Logo"), u = c && c.logo ? c.logo : "";
+  if (img.dataset.u !== u) { img.dataset.u = u; if (u) img.src = u; else img.removeAttribute("src"); }
+  img.style.visibility = u ? "visible" : "hidden"; img.onerror = () => { img.style.visibility = "hidden"; };
+}
+const needBApprove = () => { const q = B.quote; return validBQ(q) && q.fromToken.address !== ZERO && B.allow !== null && B.allow < B.amount; };
+function renderBridge() {
+  if (!$("bridgePane")) return;
+  setChainBtn("bFrom", cFrom()); setChainBtn("bTo", cTo());
+  document.querySelectorAll("#bTok button").forEach(b => b.classList.toggle("on", b.dataset.s === B.coin));
+  $("bOutSym").textContent = B.coin; $("bOutIco").src = "icons/" + B.coin.toLowerCase() + ".png";
+  $("bBal").textContent = B.bal !== null && B.bal !== undefined ? fmtTok(B.bal, bDec()) : "–";
+  const q = B.quote, ok = validBQ(q), rows = [];
+  $("bOut").value = ok ? plain(q.out, q.toToken.decimals) : "";
+  if (ok) {
+    rows.push([t("bMin"), fmtTok(q.minOut, q.toToken.decimals) + " " + B.coin]);
+    rows.push([t("bFeeRow"), q.feeText ? t("bFeeIncl") : t("bFeeNone")]);
+    rows.push([t("bFees"), "≈ $" + (q.feeUSD + q.gasUSD).toFixed(2)]);
+    if (q.duration) rows.push([t("bTime"), q.duration >= 90 ? t("minutes", { n: Math.round(q.duration / 60) }) : t("seconds", { n: q.duration })]);
+    rows.push([t("bVia"), q.toolName]);
+  }
+  $("bDet").innerHTML = rows.map(r => "<div><span>" + esc(r[0]) + "</span><span>" + esc(r[1]) + "</span></div>").join("") + (!ok && B.qerr && !B.loadingQ ? '<div class="small">' + esc(B.qerr) + "</div>" : "");
+  const b = $("bAct"), set = (h, en) => { b.innerHTML = h; b.disabled = !en; };
+  if (B.busy) return;
+  if (!B.chains) return set(B.chainsErr ? esc(t("bRetry")) : '<span class="spin"></span>' + esc(t("bLoadingChains")), B.chainsErr);
+  if (B.fromId === B.toId) return set(esc(t("bSameNet")), false);
+  if (!S.account) return set(esc(t("connect")), true);
+  if (B.amount === 0n) return set(esc(t("enterAmt")), false);
+  if (B.bal !== null && B.bal !== undefined && B.amount > B.bal) return set(esc(t("insuff", { sym: B.coin })), false);
+  if (B.loadingQ || (!ok && !B.qerr)) return set('<span class="spin"></span>' + esc(t("gettingQ")), false);
+  if (!ok) return set(esc(t("bNoRoute")), false);
+  if (S.chainId !== B.fromId) return set(esc(t("bSwitchBtn", { chain: cFrom().name })), true);
+  if (needBApprove()) return set(esc(t("bApproveBtn", { sym: B.coin })), true);
+  set(esc(t("bBridgeBtn", { chain: cTo().name })), true);
+}
+function bStatus(html, cls) { $("bStatus").innerHTML = html ? '<div class="msg ' + (cls || "") + '">' + html + "</div>" : ""; }
+function resetBQ() { B.qid++; B.quote = null; B.qerr = ""; B.allow = null; B.loadingQ = false; }
+function scheduleBQ(delay, keep) { clearTimeout(B.timer); B.timer = setTimeout(() => getBQ(keep), delay === undefined ? 500 : delay); }
+async function refreshBBalance() {
+  B.bal = null; if (!S.account || !S.bp || S.chainId !== B.fromId || !B.srcTok) return;
+  try { B.bal = B.srcTok.address === ZERO ? await S.bp.getBalance(S.account) : await new E.Contract(B.srcTok.address, ERC20, S.bp).balanceOf(S.account); } catch (e) { B.bal = null; }
+}
+async function refreshBAllowance() {
+  B.allow = null; const q = B.quote;
+  if (!validBQ(q) || !S.account || !S.bp || S.chainId !== B.fromId || q.fromToken.address === ZERO) return;
+  try { B.allow = await new E.Contract(q.fromToken.address, ERC20, S.bp).allowance(S.account, q.spender); } catch (e) { B.allow = null; }
+}
+async function getBQ(keep) {
+  const my = ++B.qid;
+  if (!B.chains || B.fromId === B.toId) { renderBridge(); return; }
+  try { B.srcTok = await getBToken(B.fromId, B.coin); } catch (e) { if (my !== B.qid) return; B.quote = null; B.qerr = t("bNoRoute"); B.loadingQ = false; renderBridge(); return; }
+  if (my !== B.qid) return;
+  B.amount = parseBAmt();
+  if (B.amount === 0n) { B.quote = null; B.qerr = ""; B.loadingQ = false; renderBridge(); return; }
+  if (!keep) B.quote = null; B.qerr = ""; B.loadingQ = true; renderBridge();
+  const user = bUser(), ctx = { fromId: B.fromId, toId: B.toId, coin: B.coin, amount: B.amount.toString(), user, bps: 50 };
+  try { const q = await quoteBridge(ctx, fetch); q.user = user; if (my !== B.qid) return; B.quote = q; B.qerr = ""; }
+  catch (e) { if (my !== B.qid) return; B.quote = null; B.qerr = errText(e); }
+  B.loadingQ = false; await refreshBAllowance(); if (my !== B.qid) return; renderBridge();
+}
+async function refreshBridgeState(requote) {
+  if (!B.chains) return;
+  try { B.srcTok = await getBToken(B.fromId, B.coin); } catch (e) { B.srcTok = null; }
+  await refreshBBalance(); await refreshBAllowance(); renderBridge(); if (requote && parseBAmt() > 0n) { resetBQ(); renderBridge(); scheduleBQ(0); }
+}
+function onWalletStateChanged(accountChanged) { if (B.tab === "bridge" || B.chains) refreshBridgeState(accountChanged); }
+
+/* network picker */
+function openChainModal(side) { B.pick = side; $("cmodal").classList.remove("hidden"); $("cSearch").value = ""; buildChainList(); setTimeout(() => $("cSearch").focus(), 30); }
+function closeChainModal() { $("cmodal").classList.add("hidden"); }
+function buildChainList() {
+  const L = $("cList"), q = $("cSearch").value.trim().toLowerCase();
+  if (!B.chains) { L.innerHTML = '<p class="wnone">' + esc(B.chainsErr ? t("bChainsErr") : t("bLoadingChains")) + "</p>"; return; }
+  const cur = B.pick === "from" ? B.fromId : B.toId;
+  const rows = B.chains.filter(c => !q || c.name.toLowerCase().includes(q) || String(c.id) === q || (c.key || "").toLowerCase().includes(q));
+  L.innerHTML = rows.map(c => '<button class="trow' + (c.id === cur ? " cur" : "") + '" data-id="' + c.id + '">' +
+    (c.logo ? '<img class="clogo" src="' + esc(c.logo) + '" alt="" onerror="this.style.visibility=\'hidden\'">' : '<span class="clogo"></span>') +
+    '<span><span class="s">' + esc(c.name) + '</span><br><span class="n">ID ' + c.id + "</span></span></button>").join("");
+  L.querySelectorAll("[data-id]").forEach(b => b.onclick = () => pickChain(+b.dataset.id));
+}
+function pickChain(id) {
+  if (B.pick === "from") { if (id === B.toId) B.toId = B.fromId; B.fromId = id; } else { if (id === B.fromId) B.fromId = B.toId; B.toId = id; }
+  closeChainModal(); B.srcTok = null; B.bal = null; resetBQ(); bStatus(""); renderBridge(); refreshBridgeState(false).then(() => { if (parseBAmt() > 0n) scheduleBQ(0); });
+}
+
+/* bridging */
+const exploreTx = (chain, h) => { const base = chain && chain.mm && chain.mm.blockExplorerUrls && chain.mm.blockExplorerUrls[0]; return base && /^https:\/\//.test(base) ? base.replace(/\/$/, "") + "/tx/" + h : null; };
+const lifiLink = h => '<a target="_blank" rel="noopener" href="https://explorer.li.fi/tx/' + h + '">LI.FI Explorer ↗</a>';
+async function trackBridge(hash, q, ctx) {
+  const t0 = Date.now(), link = lifiLink(hash), toC = chainOf(ctx.toId);
+  for (;;) {
+    let j = null; try { j = await lifiJson("/status?txHash=" + hash + "&fromChain=" + ctx.fromId + "&toChain=" + ctx.toId + "&bridge=" + encodeURIComponent(q.tool || ""), fetch); } catch (e) {}
+    const st = j && j.status;
+    if (st === "DONE" && (!j.substatus || j.substatus === "COMPLETED" || j.substatus === "PARTIAL")) {
+      const r = j.receiving || {}, amt = r.amount && r.token ? fmtTok(BigInt(r.amount), r.token.decimals) + " " + esc(r.token.symbol || B.coin) : esc(B.coin);
+      bStatus(esc(t("bDone", { amt: "§", sym: "", chain: toC ? toC.name : "", link: "§L" })).replace("§ ", amt + " ").replace("§L", link), "ok"); break;
+    }
+    if (st === "FAILED" || (st === "DONE" && j.substatus === "REFUNDED")) { bStatus(esc(t("bFailed", { link: "§L" })).replace("§L", link), "bad"); break; }
+    if (Date.now() - t0 > 45 * 60 * 1000) { bStatus(esc(t("bLate", { link: "§L" })).replace("§L", link)); break; }
+    bStatus('<span class="spin"></span>' + esc(t("bPending", { sec: Math.round((Date.now() - t0) / 1000), link: "§L" })).replace("§L", link));
+    await new Promise(r => setTimeout(r, 8000));
+  }
+}
+async function onBridgeAct() {
+  if (!B.chains) { B.chainsErr = false; return ensureChains().then(() => refreshBridgeState(true)); }
+  if (!S.account) return connect();
+  const from = cFrom(), to = cTo(); if (!from || !to) return;
+  if (S.chainId !== B.fromId) {
+    B.busy = true; $("bAct").innerHTML = '<span class="spin"></span>' + esc(t("bSwitching")); $("bAct").disabled = true;
+    try {
+      const mm = from.mm; const add = mm ? { chainId: "0x" + from.id.toString(16), chainName: mm.chainName || from.name, nativeCurrency: mm.nativeCurrency, rpcUrls: (mm.rpcUrls || []).filter(u => !/\/v3\/?$/.test(u)), blockExplorerUrls: mm.blockExplorerUrls } : null;
+      await switchChain(B.fromId, add); S.bp = new E.BrowserProvider(eth, "any"); S.signer = await S.bp.getSigner();
+      bStatus("");
+    } catch (e) { bStatus(esc(/user rejected|ACTION_REJECTED|denied/i.test(String(e && (e.code || e.message))) ? t("cancelled") : (errText(e) || t("bAddNet"))), "bad"); }
+    B.busy = false; await refreshBridgeState(false); return;
+  }
+  const q = B.quote; if (!validBQ(q)) return;
+  B.busy = true; $("bAct").disabled = true; const tag = B.fromId === CHAIN_ID;
+  try {
+    if (needBApprove()) {
+      $("bAct").innerHTML = '<span class="spin"></span>' + esc(t("confirmApprove"));
+      const tx = await sendTx({ to: q.fromToken.address, data: ERC20.encodeFunctionData("approve", [q.spender, B.amount]), value: 0n }, tag);
+      bStatus('<span class="spin"></span>' + esc(t("approvalSent", { link: "§L" })).replace("§L", exploreTx(from, tx.hash) ? '<a target="_blank" rel="noopener" href="' + exploreTx(from, tx.hash) + '">' + tx.hash.slice(0, 10) + "…</a>" : tx.hash.slice(0, 10) + "…"));
+      await tx.wait(); await refreshBAllowance();
+      bStatus(esc(t("bApproved", { sym: B.coin, amt: fmtTok(B.amount, bDec()) })), "ok"); return;
+    }
+    $("bAct").innerHTML = '<span class="spin"></span>' + esc(t("refreshingQ"));
+    const ctx = { fromId: B.fromId, toId: B.toId, coin: B.coin, amount: B.amount.toString(), user: S.account, bps: 50 };
+    const fresh = await quoteBridge(ctx, fetch); fresh.user = S.account;
+    if (fresh.minOut * 1000n < q.minOut * 995n) { B.quote = fresh; renderBridge(); throw new Error(t("bMoved")); }
+    $("bAct").innerHTML = '<span class="spin"></span>' + esc(t("confirmSwap"));
+    const sent = await sendTx(fresh.tx, tag);
+    bStatus('<span class="spin"></span>' + esc(t("bSent", { link: "§L" })).replace("§L", lifiLink(sent.hash)));
+    B.busy = false; renderBridge();
+    sent.wait().catch(() => {}); trackBridge(sent.hash, fresh, ctx);
+  } catch (e) {
+    bStatus(esc(/user rejected|ACTION_REJECTED|denied/i.test(String(e && (e.code || e.message))) ? t("cancelled") : errText(e)), "bad");
+  } finally { B.busy = false; await refreshBBalance(); await refreshBAllowance(); renderBridge(); }
+}
+$("tabs").querySelectorAll("button").forEach(b => b.onclick = () => setTab(b.dataset.t));
+$("bAct").onclick = onBridgeAct;
+$("bAmt").oninput = () => { B.amount = parseBAmt(); resetBQ(); renderBridge(); scheduleBQ(); };
+$("bTok").querySelectorAll("button").forEach(b => b.onclick = () => { B.coin = b.dataset.s; B.srcTok = null; B.bal = null; $("bAmt").value = ""; B.amount = 0n; resetBQ(); bStatus(""); renderBridge(); refreshBridgeState(false); });
+$("bFlip").onclick = () => { const x = B.fromId; B.fromId = B.toId; B.toId = x; B.srcTok = null; B.bal = null; resetBQ(); bStatus(""); renderBridge(); refreshBridgeState(false).then(() => { if (parseBAmt() > 0n) scheduleBQ(0); }); };
+$("bFromChain").onclick = () => openChainModal("from"); $("bToChain").onclick = () => openChainModal("to");
+$("cClose").onclick = closeChainModal; $("cmodal").onclick = e => { if (e.target === $("cmodal")) closeChainModal(); }; $("cSearch").oninput = buildChainList;
+$("wClose").onclick = closeWalletModal; $("wmodal").onclick = e => { if (e.target === $("wmodal")) closeWalletModal(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeChainModal(); closeWalletModal(); closeMenu(); } });
+document.addEventListener("click", e => { const m = $("acctMenu"); if (!m.classList.contains("hidden") && !m.contains(e.target) && !e.target.closest("#connectTop")) closeMenu(); });
+$("bMax").onclick = () => {
+  if (!S.account || B.bal === null || B.bal === undefined) return; let v = B.bal;
+  if (B.srcTok && B.srcTok.address === ZERO) v = v - E.parseEther(B.fromId === 1 ? "0.003" : "0.0004");     // keep some native token for gas
+  if (v < 0n) v = 0n; $("bAmt").value = E.formatUnits(v, bDec()); B.amount = v; resetBQ(); renderBridge(); scheduleBQ(0);
+};
+setInterval(() => { if (!document.hidden && B.tab === "bridge" && B.amount > 0n && !B.busy && !B.loadingQ) scheduleBQ(0, true); }, 25000);
+
+
+/* ---------------- limit orders (price triggers) ---------------- */
+const ORD_KEY = "swapbase.orders";
+let ORDERS = []; try { ORDERS = (JSON.parse(localStorage.getItem(ORD_KEY) || "[]") || []).filter(o => tokById(o.tin) && tokById(o.tout)); } catch (e) {}
+const saveOrders = () => { try { localStorage.setItem(ORD_KEY, JSON.stringify(ORDERS)); } catch (e) {} };
+function parseLim() {
+  const v = $("limOut").value.trim().replace(",", "."); if (!v || !/^\d*\.?\d*$/.test(v) || v === ".") return 0n;
+  const [i, f = ""] = v.split("."); try { return E.parseUnits(i + (f ? "." + f.slice(0, TOUT().dec) : ""), TOUT().dec); } catch { return 0n; }
+}
+function renderLim() {
+  const on = $("limOn").checked; $("swapPane").classList.toggle("limit", on); $("limFields").classList.toggle("hidden", !on);
+  $("limSym").textContent = TOUT().sym;
+  const q = S.sel && S.quotes[S.sel];
+  if (on && validQ(q) && $("limOut").value === "" && !$("limOut").dataset.touched) $("limOut").value = plain(q.out, TOUT().dec);
+  const tgt = parseLim(), ok = on && S.amountIn > 0n && tgt > 0n;
+  if (on && tgt > 0n && S.amountIn > 0n) {
+    const r = Number(E.formatUnits(tgt, TOUT().dec)) / Number(E.formatUnits(S.amountIn, TIN().dec));
+    $("limImplied").textContent = t("limImplied", { p: "1 " + TIN().sym + " ≈ " + r.toLocaleString("en-US", { maximumSignificantDigits: 6 }) + " " + TOUT().sym });
+  } else $("limImplied").textContent = "";
+  $("limSet").disabled = !ok; if (on) $("limSet").textContent = t("limSet");
+  const card = $("ordersCard"); card.classList.toggle("hidden", !ORDERS.length || B.tab !== "swap"); renderOrders();
+}
+function renderOrders() {
+  $("ordList").innerHTML = ORDERS.map(o => {
+    const a = tokById(o.tin), b = tokById(o.tout), hit = o.state === "hit";
+    const status = o.last === undefined || o.last === null ? t("ordCheck") : t(hit ? "ordHit" : "ordWait", { n: fmtTok(BigInt(o.last), b.dec), sym: b.sym });
+    return '<div class="ord' + (hit ? " hit" : "") + '"><img class="ico" src="icons/' + a.icon + '.png" alt=""><span class="ot">' + esc(t("ordRow", { amt: fmtTok(BigInt(o.amountIn), a.dec), a: a.sym, tgt: fmtTok(BigInt(o.target), b.dec), b: b.sym })) +
+      "<small>" + esc(status) + "</small></span>" + (hit ? '<button class="go" data-go="' + o.id + '">' + esc(t("ordExec")) + "</button>" : "") +
+      '<button data-del="' + o.id + '" aria-label="' + esc(t("ordCancel")) + '">✕</button></div>';
+  }).join("");
+  $("ordList").querySelectorAll("[data-del]").forEach(x => x.onclick = () => { ORDERS = ORDERS.filter(o => o.id !== x.dataset.del); saveOrders(); renderLim(); });
+  $("ordList").querySelectorAll("[data-go]").forEach(x => x.onclick = () => loadOrder(x.dataset.go));
+}
+function addOrder() {
+  const tgt = parseLim();
+  if (S.amountIn === 0n || tgt === 0n) { setStatus(esc(t("limBadAmt")), "bad"); return; }
+  ORDERS.push({ id: String(Date.now()) + Math.floor(Math.random() * 1000), tin: S.tin, tout: S.tout, amountIn: S.amountIn.toString(), target: tgt.toString(), state: "wait", last: null });
+  saveOrders(); setStatus(esc(t("limSaved")), "ok"); renderLim();
+  try { if (window.Notification && Notification.permission === "default") Notification.requestPermission(); } catch (e) {}
+  checkOrders();
+}
+function loadOrder(id) {
+  const o = ORDERS.find(x => x.id === id); if (!o) return;
+  S.tin = o.tin; S.tout = o.tout; $("limOn").checked = false; $("limOut").value = ""; delete $("limOut").dataset.touched;
+  $("amt").value = plain(BigInt(o.amountIn), tokById(o.tin).dec); S.amountIn = BigInt(o.amountIn);
+  ORDERS = ORDERS.filter(x => x.id !== id); saveOrders(); resetQuotes(); autoSlip(); renderAll(); refreshBalances().then(renderAll); scheduleQuote(0);
+  verifyToken(TIN()); verifyToken(TOUT()); setStatus(esc(t("limLoaded")), "ok"); window.scrollTo && window.scrollTo(0, 0);
+}
+// best net amount currently available for an order's pair (direct DEXs always; aggregators when a wallet is connected)
+async function quickBest(o) {
+  const a = tokById(o.tin), b = tokById(o.tout), amt = BigInt(o.amountIn), jobs = [];
+  for (const id of ["aerodrome", "uniswap", "pancake"]) jobs.push(withRpc(rpc => quoteDex(id, a, b, amt, rpc)).then(r => netOf(r.out)).catch(() => 0n));
+  if (S.account) {
+    jobs.push(quoteVelora(a, b, amt, S.account, 50, fetch).then(q => q.out).catch(() => 0n));
+    jobs.push(quoteLifi(a, b, amt, S.account, 50, fetch).then(q => q.out).catch(() => 0n));
+  }
+  let best = 0n; (await Promise.all(jobs)).forEach(v => { if (v > best) best = v; }); return best;
+}
+let ordBusy = false;
+async function checkOrders() {
+  if (ordBusy || !ORDERS.length) return; ordBusy = true;
+  try {
+    for (const o of ORDERS.slice()) {
+      if (o.state === "hit") continue;
+      const best = await quickBest(o); if (best === 0n) continue;
+      o.last = best.toString();
+      if (best >= BigInt(o.target)) {
+        o.state = "hit"; saveOrders();
+        const msg = t("ordReached", { a: tokById(o.tin).sym, b: tokById(o.tout).sym });
+        setStatus("🔔 " + esc(msg), "ok"); try { document.title = "🔔 " + msg; if (window.Notification && Notification.permission === "granted") new Notification("SwapBase", { body: msg }); } catch (e) {}
+      }
+    }
+    saveOrders(); renderLim();
+  } finally { ordBusy = false; }
+}
+$("limOn").onchange = () => { $("limOut").value = ""; delete $("limOut").dataset.touched; renderAll(); };
+$("limOut").oninput = () => { $("limOut").dataset.touched = "1"; renderLim(); };
+$("limSet").onclick = addOrder;
+setInterval(checkOrders, 30000); setTimeout(checkOrders, 4000);
+
 (async function init() {
-  renderAll();
-  if (eth) { try { const a = await eth.request({ method: "eth_accounts" }); if (a[0]) { S.account = E.getAddress(a[0]); S.bp = new E.BrowserProvider(eth, "any"); S.signer = await S.bp.getSigner(); S.chainOk = parseInt(await eth.request({ method: "eth_chainId" }), 16) === CHAIN_ID; await refreshBalances(); } } catch (e) {} }
-  renderAll();
+  applyLang(); renderAll(); renderBridge();
+  if (location.hash === "#bridge") setTab("bridge");
+  verifyToken(TOUT()); renderAll();
+  autoConnect();
 })();
 </script>
 </body>
